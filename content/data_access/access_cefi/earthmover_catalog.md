@@ -1,5 +1,5 @@
 # Navigating the Earthmover Catalog
-When follow one of the links you will land in the catalog for the region, experiment type, and grid that contains your selected variable,  but you many not immediately see it because the catalog groups all the variables onto one page. That's actually good news, because when you follow the instructions for accessing the data you will have access to all the variables on that catalog page with only a few lines of code.  Use the menu in the upper right to choose how you want to access the data. For now, if you are an R user, pick the OPeNDAP option.
+When follow one of the links you will land in the catalog for the regional model, experiment type, and grid that contains your selected variable, but you many not immediately see it because the catalog groups all the variables onto one page. That's actually good news, because when you follow the instructions for accessing the data you will have access to all the variables on that catalog page with only a few lines of code.  Use the menu in the upper right to choose how you want to access the data. For now, if you are an R user, pick the OPeNDAP option.
 
 ![Data access Menu](../../../images/access_data.png)
 
