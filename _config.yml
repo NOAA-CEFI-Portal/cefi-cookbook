@@ -44,6 +44,8 @@ sphinx:
     bibtex_reference_style: author_year
     html_theme_options:
       show_navbar_depth: 3 
+    html_context:
+      default_mode: light
 
 
 launch_buttons:
