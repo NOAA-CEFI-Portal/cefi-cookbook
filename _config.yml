@@ -3,7 +3,7 @@
 
 title: CEFI Data Cookbook
 author: NOAA CEFI data portal team
-logo: images/CEFI_logo_nobg.png
+logo: images/CEFI_logo_nobg.png # TODO-KK: where did this come from? 
 
 # Force re-execution of notebooks on each build.
 # See https://jupyterbook.org/content/execute.html
@@ -42,6 +42,8 @@ sphinx:
   config:
     html_show_copyright: false
     bibtex_reference_style: author_year
+    html_theme_options:
+      show_navbar_depth: 3 
 
 
 launch_buttons:
@@ -50,4 +52,4 @@ launch_buttons:
   colab_url: "https://colab.research.google.com"
 
 bibtex_bibfiles:
-    - content/references.bib
+  - content/references.bib

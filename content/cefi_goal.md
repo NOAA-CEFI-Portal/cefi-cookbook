@@ -1,6 +1,6 @@
 # The Changing Ecosystems and Fisheries Initiative (CEFI)
 
-<!-- TODO: This text should be updated to mirror the landing page text used for the NODD dataset, Earthmover NOAA-CEI landing page, etc.
+<!-- TODO-KK: This text should be updated to mirror the landing page text used for the NODD dataset, Earthmover NOAA-CEI landing page, etc.
 Status: currently awaiting final draft from CEFI leadership (Charlie Stock) -->
 
 ## The Challenge

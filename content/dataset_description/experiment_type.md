@@ -96,3 +96,7 @@ The Shared Socioeconomic Pathways (SSPs) in CMIP6 reflect potential storylines f
 For each of parent model, the CEFI suite downscales four different SSPs: SSP1-2.6, SSP2-4.5, SSP3-7.0, and SSP5-8.5.
 
 More info:
+
+
+```{bibliography}
+```

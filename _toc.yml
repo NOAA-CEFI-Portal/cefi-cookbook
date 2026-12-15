@@ -10,6 +10,7 @@ parts:
   - caption: Dataset Overview
     chapters:
     - file: content/dataset_description/intro.md
+    - file: content/dataset_description/model_components.md
       sections:
       - file: content/dataset_description/regions.md
       - file: content/dataset_description/experiment_type.md
@@ -18,13 +19,15 @@ parts:
   - caption: Data Access
     chapters:
     - file: content/data_access/access_cefi.md
-      sections:
-        - file: content/data_access/access_cefi/finding_the_data_you_want.md
-        - file: content/data_access/access_cefi/earthmover_catalog.md
-        - file: content/data_access/access_cefi/python_get_cefi.ipynb
-        - file: content/data_access/access_cefi/python_get_cefi_continued.ipynb
-        - file: content/data_access/access_cefi/r_get_cefi.ipynb
-        - file: content/data_access/access_cefi/legacy_access_methods.md
+    - file: content/data_access/access_cefi/finding_the_data_you_want.md
+    - file: content/data_access/access_cefi/earthmover_catalog.md
+    - file: content/data_access/access_cefi/legacy_access_methods.md
+  - caption: Examples
+    chapters:
+    - file: content/data_access/examples_intro.md
+    - file: content/data_access/access_cefi/python_get_cefi.ipynb
+    - file: content/data_access/access_cefi/python_get_cefi_continued.ipynb
+    # - file: content/data_access/access_cefi/r_get_cefi.ipynb  
 
   # - caption: CEFI Data Portal's Goal
   #   chapters:

@@ -1,8 +1,47 @@
+(sec:dataset:filefolder)=
 ## Dataset folder and file structure
 
-All CEFI datasets are organized around the components described in the previous section.  Depending on whether you're accessing it through Earthmover or the legacy sites, the exact details vary a bit.
+All CEFI datasets are organized around the components described in the previous sections.  Depending on whether you're accessing it through Earthmover or the legacy sites, the exact details vary a bit.
+
+### Earthmover structure
+
+The Earthmover datasets are first subdivided at the Marketplace dataset level based on region and experiment type.  These follow the naming scheme:
+
+`<region>-<experiment_type>`
+
+Within each dataset, data variables are grouped into two levels based on the spatial and temporal grids:
+
+`<spatial_grid/output_frequency>`
+
+<!-- TODO-KK: How will we handle releases?  Tags?  Branches? -->
+
+### Legacy structure
+
+The original CEFI directory structure was organized hierarchically as follows:
+
+`<region>/<subdomain>/<experiment_type>/<output_frequency>/<grid_type>/<release>/`
+
+All folder name components use the "Legacy Long" options from the tables below.
+
+Within each folder, files were named using similar components, but using the "Legacy Short" options, as follows:
+
+Hindcasts:
+
+`<variable_name>.<region>.<subdomain>.<experiment_type>.<output_frequency>.<grid_type>.<release>.YYYY0M-YYYY0M.nc`
+
+Forecasts: 
+
+`<variable_name>.<region>.<subdomain>.<experiment_type>.<output_frequency>.<grid_type>.<release>.<ens>.iYYYY0M`
+
+Multi-decadal outlooks:
+
+`<variable_name>.<region>.<subdomain>.<experiment_type>.<output_frequency>.<grid_type>.<release>.<scenario>.YYYY-YYYY`
+
+<!-- TODO-KK: this projection naming scheme doesn't include parent model... update? -->
 
 ### Component options
+
+#### Region
 
 ```{list-table} Regions: region
 :header-rows: 1
@@ -28,6 +67,7 @@ All CEFI datasets are organized around the components described in the previous 
   - `glk`
 ```
 
+#### Experiment type (experiment_type)
 
 ```{list-table} Experiment types: experiment_type
 :header-rows: 1
@@ -59,6 +99,8 @@ All CEFI datasets are organized around the components described in the previous 
   - `multi_decade`   
 ```
 
+#### Spatial grid type (grid_type)
+
 ```{list-table} Spatial grid: grid_type
 :header-rows: 1
 :name: tab-gridspace
@@ -73,6 +115,8 @@ All CEFI datasets are organized around the components described in the previous 
   - `regrid`
   - `regrid`
 ```
+
+#### Temporal archiving grid (output_frequency)
 
 ```{list-table} Temporal archiving grid: output_frequency
 :header-rows: 1
@@ -95,6 +139,8 @@ All CEFI datasets are organized around the components described in the previous 
   - 
 ```
 
+#### Subdomain
+
 ```{list-table} Subdomain: subdomain
 :header-rows: 1
 :name: tab-gridspace
@@ -107,44 +153,30 @@ All CEFI datasets are organized around the components described in the previous 
   - `full`
 ```
 
-<!-- TODO: describe release naming -->
+#### Release
 
-<!-- TODO: describe model temporal extent bits -->
+Releases follow a calendar versioning scheme, with the format `rYYYYMMDD`, where the date corresponds to the date a a simulation was *uploaded* to the public portal.
 
-<!-- TODO: list projection scenario options -->
+```{note}
+The release naming scheme is currently being revisited.
+```
 
-### Earthmover structure
+<!-- TODO-KK: describe release naming -->
 
-The Earthmover datasets are first subdivided at the Marketplace dataset level based on region and experiment type.  These follow the naming scheme:
+#### Forecast ensemble indicator
 
-`<region>-<experiment_type>`
+<!-- TODO-KK: what does the enss portion of the file name indicate?-->
 
-Within each dataset, data variables are grouped into two levels based on the spatial and temporal grids:
+#### Run span or initialization date
 
-`<spatial_grid/output_frequency`>
+In the legacy naming scheme, files include an indication of the time period they cover.
 
-<!-- TODO: How will we handle releases?  Tags?  Branches? -->
+For hindcasts, the files include a simulation span following the format `YYYYMM-YYYYMM` indicating the starting and ending year/month of the simulation.
 
-### Legacy structure
+Multidecadal outlooks also indicate the starting and ending time, but only indicating the years: `YYYY-YYYY`.
 
-The original CEFI directory structure was organized hierarchically as follows:
+Seasonal forecast simulations are labeled with their initialization year/month, `iYYYY`.  All seasonal forecasts extend 12 months so the end time is implied.
 
-`<region>/<subdomain>/<experiment_type>/<output_frequency>/<grid_type>/<release>/`
+#### Parent model and climate forcing scenario
 
-All folder name components use the "Legacy Long" options from the tables above.
-
-Within each folder, files were named using similar components, but using the "Legacy Short" options, as follows:
-
-Hindcasts:
-
-`<variable_name>.<region>.<subdomain>.<experiment_type>.<output_frequency>.<grid_type>.<release>.YYYY0M-YYYY0M.nc`
-
-Forecasts: 
-
-`<variable_name>.<region>.<subdomain>.<experiment_type>.<output_frequency>.<grid_type>.<release>.<ens>.iYYYY0M`
-
-Multi-decadal outlooks:
-
-`<variable_name>.<region>.<subdomain>.<experiment_type>.<output_frequency>.<grid_type>.<release>.<scenario>.YYYY-YYYY`
-
-<!-- TODO: this projection naming scheme doesn't include parent model... update? -->
+Multidecadal outlook simulations can be forced by a variety of CMIP6-derived parent models and shared socioeconomic pathways (SSPs).  In the legacy naming scheme, parent model is currently not noted, but the SSP is included in the name.
