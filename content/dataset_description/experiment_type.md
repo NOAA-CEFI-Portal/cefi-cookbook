@@ -60,7 +60,7 @@ In addition to their use as forecast initialization, data from these simulations
 
 CEFI decadal forecasts predict conditions 0-10 years into the future.  They are released once per year.
 
-Like the seasonal forecasts, the CEFI decadal forecast input forcing comes from the SPEAR model, but using the slightly lower-atmospheric-resolution SPEAR_L0 configuration that is optimized for longer simulations.  
+Like the seasonal forecasts, the CEFI decadal forecast input forcing comes from the SPEAR model, but using the slightly lower-atmospheric-resolution SPEAR_LO configuration that is optimized for longer simulations.  
 
 Like the seasonal forecasts, each decadal forecast includes a 10-member ensemble to account for uncertainty.
 
@@ -70,7 +70,7 @@ More info:
 
 #### Decadal forecast initializations
 
-The CEFI decadal forecasts are initialized from a downscaled version of the SPEAR_L0 historical climate simulations.  These simulations run the SPEAR_L0 configuration with light restoring to observations.  This initialization techniqe allows the model forecasts to gain "memory" of real-world phenomena (like the specific timing of El Nino events and heat waves) that contribute to skillful prediction while still maintaining it's own internally-derived dynamics.
+The CEFI decadal forecasts are initialized from a downscaled version of the SPEAR_LO historical climate simulations.  These simulations run the SPEAR_LO configuration with light restoring to observations.  This initialization techniqe allows the model forecasts to gain "memory" of real-world phenomena (like the specific timing of El Nino events and heat waves) that contribute to skillful prediction while still maintaining it's own internally-derived dynamics.
 
 In addition to serving as an initialization dataset for decadal forecast, these decadal forecast initialization simulations can supplement the hindcast simulations.  While the input forcing is not as tightly tied to observations as the reanalysis-forced hindcasts, the simulations cover a longer period (1965--2022) and can sometimes suffice as a hindcast extension when simulation data from earlier years are needed.
 
