@@ -27,7 +27,7 @@ jupyter-book clean .
 
 To build:
 ```
-jupyter-book build .
+BASE_URL="/cefi-cookbook" jupyter book build --html
 ```
 
 To publish on github pages:
@@ -37,9 +37,8 @@ ghp-import -n -p -f _build/html
 
 To view locally with a server (use the port of your choice):
 ```
-cd _build/html
-python -m http.server 8080
+jupyter book start
 ```
 and open
-http://localhost:8080/
+the URL that is printed on your console 
 in your browser.
