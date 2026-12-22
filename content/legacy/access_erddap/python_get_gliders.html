@@ -1,0 +1,856 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Batch access (ex: gliders) &#8212; CEFI Data Cookbook</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'content/legacy/access_erddap/python_get_gliders';</script>
+    <link rel="icon" href="../../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="light">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../cefi_goal.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../../../_static/CEFI_logo_nobg.png" class="logo__image only-light" alt="CEFI Data Cookbook - Home"/>
+    <script>document.write(`<img src="../../../_static/CEFI_logo_nobg.png" class="logo__image only-dark" alt="CEFI Data Cookbook - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Dataset Overview</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../dataset_description/intro.html">Introduction</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../dataset_description/model_components.html">The CEFI Dataset components</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../dataset_description/regions.html">Regions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../dataset_description/experiment_type.html">Experiment types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../dataset_description/grids.html">Grids</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataset_description/file_folder_structure.html">Dataset folder and file structure</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Data Access</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../data_access/access_cefi.html">Where is the CEFI Data?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../data_access/access_cefi/finding_the_data_you_want.html">Interactive data availability matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../data_access/access_cefi/earthmover_catalog.html">Accessing datasets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../data_access/access_cefi/legacy_access_methods.html">Legacy Access Methods</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../data_access/access_cefi/python_get_cefi.html">Accessing CEFI data with Python (Regridded)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../data_access/access_cefi/python_get_cefi_continued.html">Accessing CEFI data with Python (Native Grid)</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../_sources/content/legacy/access_erddap/python_get_gliders.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Batch access (ex: gliders)</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#packages-used">Packages used</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#import-python-packages">Import python packages</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#access-ioos-glider-dac-tabledap-data">Access IOOS Glider DAC (TableDAP) data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#download-data-list">Download data list</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#picking-one-dataset-to-investigate-on-the-fly">Picking one dataset to investigate on the fly</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#preprocessing-the-data">Preprocessing the data</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-3d-plotting-function">Creating 3D plotting function</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#plotting-a-subset-of-the-dataset-and-focusing-on-single-variables">Plotting a subset of the dataset and focusing on single variables</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#showing-the-geopgraphic-location-of-the-glider-path">Showing the geopgraphic location of the glider path</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#converting-the-table-data-to-gridded-data">Converting the table data to gridded data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#plotting-the-gridded-data">Plotting the gridded data</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="batch-access-ex-gliders">
+<h1>Batch access (ex: gliders)<a class="headerlink" href="#batch-access-ex-gliders" title="Link to this heading">#</a></h1>
+<section id="packages-used">
+<h2>Packages used<a class="headerlink" href="#packages-used" title="Link to this heading">#</a></h2>
+<p>To use python to access the ERDDAP server directly from your python script or jupyter-notebook, you will need</p>
+<ul class="simple">
+<li><p>ERDDAPY</p></li>
+<li><p>Xarray</p></li>
+<li><p>netcdf4</p></li>
+<li><p>matplotlib</p></li>
+<li><p>folium</p></li>
+<li><p>numpy</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The package <a class="reference external" href="http://unidata.github.io/netcdf4-python/"><strong>netcdf4</strong></a> develop by UNIDATA is not needed in the import part of the python script. However, it is the essential package that <a class="reference external" href="https://docs.xarray.dev/en/stable/user-guide/io.html">support netCDF format output from Xarray</a>. The package <a class="reference external" href="https://matplotlib.org/stable/"><strong>matplotlib</strong></a> is also not needed in the import part of the python script. It is the essential package that <a class="reference external" href="https://docs.xarray.dev/en/stable/user-guide/plotting.html">support quick visualization from Xarray</a>.</p>
+</div>
+<p>In this page, we demonstrate how to extract/download data directly from a ERDDAP server and perform data processing, visualization, and export data in python environment.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><a class="reference internal" href="erddap_interface.html#erddapdata"><span class="std std-ref">Understanding of the ERDDAP server and what it provides</span></a> is highly recommended before reading the following intructions.</p>
+</div>
+</section>
+<section id="import-python-packages">
+<h2>Import python packages<a class="headerlink" href="#import-python-packages" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">erddapy</span><span class="w"> </span><span class="kn">import</span> <span class="n">ERDDAP</span>
+</pre></div>
+</div>
+</div>
+</div>
+<ul class="simple">
+<li><p><a class="reference external" href="https://docs.xarray.dev/en/stable/getting-started-guide/why-xarray.html"><strong>xarray</strong></a> is used for data processing and netCDF file output.</p></li>
+<li><p><a class="reference external" href="https://ioos.github.io/erddapy/00-quick_intro-output.html"><strong>erddapy</strong></a> is used to access the ERDDAP server.</p></li>
+</ul>
+<p>Both package-webpages have more detail explanation on its full range of functionalities.
+Here we will mainly focusing on getting the data to be displayer and downloaded.</p>
+</section>
+<section id="access-ioos-glider-dac-tabledap-data">
+<h2>Access IOOS Glider DAC (TableDAP) data<a class="headerlink" href="#access-ioos-glider-dac-tabledap-data" title="Link to this heading">#</a></h2>
+<p>In this demostration, we will be getting the glider data from <a class="reference external" href="https://gliders.ioos.us/erddap/tabledap/allDatasets.html">IOOS Glider Data Archived Center</a></p>
+<p>Firstly, the way to use the <strong>erddapy</strong> is to setup the destination ERDDAP server as an object in python through <code class="docutils literal notranslate"><span class="pre">ERDDAP</span></code> (<a class="reference external" href="https://docs.python.org/3/tutorial/classes.html">a python class</a>)</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1">#### access the ERDDAP server </span>
+<span class="n">e</span> <span class="o">=</span> <span class="n">ERDDAP</span><span class="p">(</span>
+    <span class="n">server</span><span class="o">=</span><span class="s2">&quot;https://gliders.ioos.us/erddap/&quot;</span><span class="p">,</span>             <span class="c1"># The URL that the ERDDAP server has</span>
+    <span class="n">protocol</span><span class="o">=</span><span class="s2">&quot;tabledap&quot;</span><span class="p">,</span>                                  <span class="c1"># The data type (griddap or tabledap)</span>
+    <span class="n">response</span><span class="o">=</span><span class="s2">&quot;opendap&quot;</span><span class="p">,</span>                                   <span class="c1"># different output data type that provided by ERDDAP server       </span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>By executing the above code block, we have already setup the connection with the desired ERDDAP server.
+To request a the dataset list on the server, we need to set the <code class="docutils literal notranslate"><span class="pre">dataset_id</span> <span class="pre">=</span> <span class="pre">allDatasets</span></code>(e.g. <a class="reference external" href="https://gliders.ioos.us/erddap/tabledap/allDatasets.html">https://gliders.ioos.us/erddap/tabledap/allDatasets.html</a>).</p>
+<p>To set the <code class="docutils literal notranslate"><span class="pre">dataset_id</span></code>, execute</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># set the dataset id name </span>
+<span class="n">e</span><span class="o">.</span><span class="n">dataset_id</span> <span class="o">=</span> <span class="s2">&quot;allDatasets&quot;</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="download-data-list">
+<h2>Download data list<a class="headerlink" href="#download-data-list" title="Link to this heading">#</a></h2>
+<p>Now, all the setting for downloading the dataset list is complete. By executing the following, we convert the list into a pandas dataframe object that contain all the dataset info on the ERDDAP server</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">e</span><span class="o">.</span><span class="n">to_pandas</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Let’s take a peak at the first five glider deployments</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Now, let us create a list of dataset_id. This helps if user want to download all datasets on the server.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">dataset_ids</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">dataset_id</span> <span class="ow">in</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;datasetID&#39;</span><span class="p">]:</span>
+    <span class="k">if</span> <span class="n">dataset_id</span> <span class="o">!=</span> <span class="s1">&#39;allDatasets&#39;</span><span class="p">:</span>
+        <span class="n">dataset_ids</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">dataset_id</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The first five <code class="docutils literal notranslate"><span class="pre">dataset_id</span></code> is shown below.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">dataset_ids</span><span class="p">[:</span><span class="mi">5</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="picking-one-dataset-to-investigate-on-the-fly">
+<h2>Picking one dataset to investigate on the fly<a class="headerlink" href="#picking-one-dataset-to-investigate-on-the-fly" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># e.dataset_id = &#39;ce_311-20190703T1802-delayed&#39;    # feel free to uncomment and test</span>
+<span class="c1"># e.dataset_id = &#39;amelia-20201015T1436&#39;            </span>
+<span class="n">e</span><span class="o">.</span><span class="n">dataset_id</span> <span class="o">=</span> <span class="s1">&#39;UW685-20230125T0000&#39;</span>             <span class="c1"># feel free to uncomment and test</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">e</span><span class="o">.</span><span class="n">to_pandas</span><span class="p">()</span>
+<span class="n">ds</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">to_xarray</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Here, we try to extract the data from the server by first converting it into a Pandas dataframe then into a Xarray dataset. A direct <code class="docutils literal notranslate"><span class="pre">e.to_xarray()</span></code> would result in another data structure which is harder to visualize in this notebook.</p>
+<p>Converting from the dataframe to the xarray helps us to convert into a gridded dataset in the later on preprocessing step. But if that is not needed, <code class="docutils literal notranslate"><span class="pre">ds</span> <span class="pre">=</span> <span class="pre">df.to_xarray()</span></code> is not a necessary step to extract the dataset from the server.</p>
+</div>
+<section id="preprocessing-the-data">
+<h3>Preprocessing the data<a class="headerlink" href="#preprocessing-the-data" title="Link to this heading">#</a></h3>
+<p>To focus on the vertical profile, we first remove row that does not contain the depth value.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ds_transect</span> <span class="o">=</span> <span class="n">ds</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">ds</span><span class="p">[</span><span class="s1">&#39;depth (m)&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">notnull</span><span class="p">(),</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>   <span class="c1"># only preserve the profile related data</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The original dataset structure is</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ds</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>After the <code class="docutils literal notranslate"><span class="pre">.where</span></code> filtering, the dataset structure becomes</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ds_transect</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>This imidiately decrease the table from 90984 rows to 39661 rows.</p>
+</section>
+<section id="creating-3d-plotting-function">
+<h3>Creating 3D plotting function<a class="headerlink" href="#creating-3d-plotting-function" title="Link to this heading">#</a></h3>
+<p>To take a quick look on the glider vertical profile, we construct a plotting function using the matplotlib package which could avoid rewriting the plotting code over and over.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_3d_view</span><span class="p">(</span><span class="n">ele_angle</span><span class="o">=-</span><span class="mi">140</span><span class="p">,</span><span class="n">hori_angle</span><span class="o">=</span><span class="mi">60</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    This function is designed for creating axe object) for plotting the </span>
+<span class="sd">    3D scatter plot.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    ele_angle : integer</span>
+<span class="sd">        elevation angle of viewing the 3D scatter plot</span>
+<span class="sd">    hori_angle : integer</span>
+<span class="sd">        horizontal angle of viewing the 3D scatter plot</span>
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    ax : matplotlib axe object</span>
+<span class="sd">        the axe object that can apply scatter3D method </span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="mi">5</span><span class="p">))</span>
+    <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">axes</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mf">1.5</span><span class="p">,</span><span class="mi">1</span><span class="p">],</span><span class="n">projection</span> <span class="o">=</span> <span class="s1">&#39;3d&#39;</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">view_init</span><span class="p">(</span><span class="n">ele_angle</span><span class="p">,</span> <span class="n">hori_angle</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Longitude&#39;</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Latitude&#39;</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_zlabel</span><span class="p">(</span><span class="s1">&#39;Depth&#39;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">ax</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="plotting-a-subset-of-the-dataset-and-focusing-on-single-variables">
+<h3>Plotting a subset of the dataset and focusing on single variables<a class="headerlink" href="#plotting-a-subset-of-the-dataset-and-focusing-on-single-variables" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>temperature profile along the glider path</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ds_part</span> <span class="o">=</span> <span class="n">ds_transect</span>
+<span class="n">varname</span> <span class="o">=</span> <span class="s1">&#39;temperature (Celsius)&#39;</span>
+<span class="n">zname</span> <span class="o">=</span> <span class="s1">&#39;depth (m)&#39;</span>
+<span class="n">yname</span> <span class="o">=</span> <span class="s1">&#39;latitude (degrees_north)&#39;</span>
+<span class="n">xname</span> <span class="o">=</span> <span class="s1">&#39;longitude (degrees_east)&#39;</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ax2</span> <span class="o">=</span> <span class="n">plot_3d_view</span><span class="p">(</span><span class="n">ele_angle</span><span class="o">=-</span><span class="mi">140</span><span class="p">,</span><span class="n">hori_angle</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>
+<span class="n">p</span> <span class="o">=</span> <span class="n">ax2</span><span class="o">.</span><span class="n">scatter3D</span><span class="p">(</span><span class="n">ds_part</span><span class="p">[</span><span class="n">xname</span><span class="p">],</span>
+                  <span class="n">ds_part</span><span class="p">[</span><span class="n">yname</span><span class="p">],</span>
+                  <span class="n">ds_part</span><span class="p">[</span><span class="n">zname</span><span class="p">],</span>
+                  <span class="n">c</span><span class="o">=</span><span class="n">ds_part</span><span class="p">[</span><span class="n">varname</span><span class="p">],</span>      <span class="c1"># color value of individual points is taken from their heights</span>
+                  <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;viridis&quot;</span>                           <span class="c1"># the color mapping to be used. Other example options: winter, autumn, ...</span>
+                <span class="p">)</span>
+<span class="c1"># ax2.invert_zaxis()</span>
+<span class="n">ax2</span><span class="o">.</span><span class="n">invert_xaxis</span><span class="p">()</span>
+<span class="n">cbar</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+<span class="n">cbar</span><span class="o">.</span><span class="n">set_label</span><span class="p">(</span><span class="n">varname</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<ul class="simple">
+<li><p>salinity profile along the glider path</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">varname</span> <span class="o">=</span> <span class="s1">&#39;salinity (0.001)&#39;</span>
+<span class="n">zname</span> <span class="o">=</span> <span class="s1">&#39;depth (m)&#39;</span>
+<span class="n">yname</span> <span class="o">=</span> <span class="s1">&#39;latitude (degrees_north)&#39;</span>
+<span class="n">xname</span> <span class="o">=</span> <span class="s1">&#39;longitude (degrees_east)&#39;</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ax2</span> <span class="o">=</span> <span class="n">plot_3d_view</span><span class="p">(</span><span class="n">ele_angle</span><span class="o">=-</span><span class="mi">160</span><span class="p">,</span><span class="n">hori_angle</span><span class="o">=</span><span class="mi">110</span><span class="p">)</span>
+<span class="n">p</span> <span class="o">=</span> <span class="n">ax2</span><span class="o">.</span><span class="n">scatter3D</span><span class="p">(</span><span class="n">ds_part</span><span class="p">[</span><span class="n">xname</span><span class="p">],</span>
+                  <span class="n">ds_part</span><span class="p">[</span><span class="n">yname</span><span class="p">],</span>
+                  <span class="n">ds_part</span><span class="p">[</span><span class="n">zname</span><span class="p">],</span>
+                  <span class="n">c</span><span class="o">=</span><span class="n">ds_part</span><span class="p">[</span><span class="n">varname</span><span class="p">],</span>      <span class="c1"># color value of individual points is taken from their heights</span>
+                  <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;viridis&quot;</span>                           <span class="c1"># the color mapping to be used. Other example options: winter, autumn, ...</span>
+                <span class="p">)</span>
+<span class="c1"># ax2.invert_zaxis()</span>
+<span class="n">ax2</span><span class="o">.</span><span class="n">invert_xaxis</span><span class="p">()</span>
+<span class="n">cbar</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+<span class="n">cbar</span><span class="o">.</span><span class="n">set_label</span><span class="p">(</span><span class="n">varname</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="showing-the-geopgraphic-location-of-the-glider-path">
+<h3>Showing the geopgraphic location of the glider path<a class="headerlink" href="#showing-the-geopgraphic-location-of-the-glider-path" title="Link to this heading">#</a></h3>
+<p>Using the FOLIUM package, we can plot a interactive map in the notebook environment to investigate the path of the glider.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">folium</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">lon</span> <span class="o">=</span> <span class="n">ds_part</span><span class="p">[</span><span class="n">xname</span><span class="p">]</span><span class="o">.</span><span class="n">data</span>
+<span class="n">lat</span> <span class="o">=</span> <span class="n">ds_part</span><span class="p">[</span><span class="n">yname</span><span class="p">]</span><span class="o">.</span><span class="n">data</span>
+
+<span class="n">fmap</span> <span class="o">=</span> <span class="n">folium</span><span class="o">.</span><span class="n">Map</span><span class="p">(</span><span class="n">location</span><span class="o">=</span><span class="p">[(</span><span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">lat</span><span class="p">)</span><span class="o">+</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">lat</span><span class="p">))</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">lon</span><span class="p">)</span><span class="o">+</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">lon</span><span class="p">))</span><span class="o">/</span><span class="mi">2</span><span class="p">],</span> <span class="n">tiles</span><span class="o">=</span><span class="s2">&quot;OpenStreetMap&quot;</span><span class="p">,</span> <span class="n">zoom_start</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="n">points</span> <span class="o">=</span> <span class="p">[[</span><span class="n">lat</span><span class="p">[</span><span class="n">i</span><span class="p">],</span><span class="n">lon</span><span class="p">[</span><span class="n">i</span><span class="p">]]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">lon</span><span class="p">))</span> <span class="p">]</span>
+<span class="n">folium</span><span class="o">.</span><span class="n">PolyLine</span><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;red&#39;</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="mf">2.5</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span><span class="n">popup</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">dataset_id</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">add_to</span><span class="p">(</span><span class="n">fmap</span><span class="p">)</span>
+<span class="n">folium</span><span class="o">.</span><span class="n">Marker</span><span class="p">([</span><span class="n">lat</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="n">lon</span><span class="p">[</span><span class="mi">0</span><span class="p">]],</span> <span class="n">popup</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;start&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">add_to</span><span class="p">(</span><span class="n">fmap</span><span class="p">)</span>
+<span class="n">folium</span><span class="o">.</span><span class="n">Marker</span><span class="p">([</span><span class="n">lat</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span><span class="n">lon</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]],</span> <span class="n">popup</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;end&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">add_to</span><span class="p">(</span><span class="n">fmap</span><span class="p">)</span>
+<span class="n">fmap</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="converting-the-table-data-to-gridded-data">
+<h2>Converting the table data to gridded data<a class="headerlink" href="#converting-the-table-data-to-gridded-data" title="Link to this heading">#</a></h2>
+<p>In the following steps, we demostrate how to convert a point observation from glider to a gridded data.
+The gridded dataset will have two dimensions - time as first dimension and depth as the second dimension.</p>
+<p>By using the <code class="docutils literal notranslate"><span class="pre">numpy.unique</span></code> method, we first establish the two dimensions and the assoicated arrays.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="c1"># idealy/theoretically the three array should have same len (first dimension)</span>
+<span class="c1"># lat = np.unique(ds_transect[&#39;latitude (degrees_north)&#39;].data)</span>
+<span class="c1"># lon = np.unique(ds_transect[&#39;longitude (degrees_east)&#39;].data)</span>
+<span class="n">time</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">ds_transect</span><span class="p">[</span><span class="s1">&#39;time (UTC)&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+<span class="n">dtime</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">time</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># vertical profile (second dimension)</span>
+<span class="n">depth</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">ds_transect</span><span class="p">[</span><span class="s1">&#39;depth (m)&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Then, we create an empty <code class="docutils literal notranslate"><span class="pre">xr.DataArray</span></code> to later put the interpolated values into the corresponding dimensions.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># create 2D gridded array for vertical profile along the glider trajectory</span>
+<span class="n">da_transect</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">(</span>
+    <span class="n">coords</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">&quot;depth&quot;</span><span class="p">:</span> <span class="n">depth</span><span class="p">,</span>
+        <span class="s2">&quot;time&quot;</span><span class="p">:</span> <span class="n">dtime</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
+        <span class="c1"># &quot;lon&quot;: (&quot;time&quot;, lon),  # place holder not real lon at the associated time</span>
+        <span class="c1"># &quot;lat&quot;: (&quot;time&quot;, lat),  # place holder not real lat at the associated time</span>
+    <span class="p">},</span>
+    <span class="n">dims</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;depth&quot;</span><span class="p">,</span> <span class="s2">&quot;time&quot;</span><span class="p">],</span>
+<span class="p">)</span>
+<span class="n">da_transect</span> <span class="o">=</span> <span class="n">da_transect</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="s1">&#39;var&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>To convert the table data into gridded data, we perform the following processes</p>
+<ol class="arabic simple">
+<li><p>for each single time profiling, we take all the vertical measurement</p></li>
+<li><p>for each single time profiling, we average the measurement on the same vertical level</p></li>
+<li><p>if multiple location is registered during the vertical profiling, we use the first recorded location as the profiling location</p></li>
+<li><p>the veritical profile is linearly interpolated to make every vertical profiling to have the same number of grid</p></li>
+</ol>
+<div class="cell tag_output_scroll docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># we minimized the number of time profiling (first 10 time stamp) that needed to be processed to gridded data in this notebook (efficiency)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;processing </span><span class="si">{</span><span class="n">varname</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">time</span><span class="p">[:</span><span class="mi">10</span><span class="p">])):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">time</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+    <span class="n">loc_time</span> <span class="o">=</span> <span class="n">time</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+    
+    <span class="c1"># only preserve single time (mid point time during the profiling)</span>
+    <span class="n">ds_temp</span> <span class="o">=</span> <span class="n">ds_transect</span><span class="o">.</span><span class="n">where</span><span class="p">((</span><span class="n">ds</span><span class="p">[</span><span class="s1">&#39;time (UTC)&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="n">loc_time</span><span class="p">),</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">ds_temp</span> <span class="o">=</span> <span class="n">ds_temp</span><span class="o">.</span><span class="n">assign_coords</span><span class="p">({</span><span class="s1">&#39;depth&#39;</span><span class="p">:</span><span class="n">ds_temp</span><span class="p">[</span><span class="s1">&#39;depth (m)&#39;</span><span class="p">]})</span>
+    
+    <span class="c1"># group mean the value for up and down profiling (single depth single value)</span>
+    <span class="n">ds_temp</span> <span class="o">=</span> <span class="n">ds_temp</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">&#39;depth (m)&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+    
+    <span class="c1"># create profile data array to store profiling at one location</span>
+    <span class="n">da_var</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">(</span>
+        <span class="n">ds_temp</span><span class="p">[</span><span class="n">varname</span><span class="p">]</span><span class="o">.</span><span class="n">data</span><span class="p">,</span>
+        <span class="n">coords</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;depth&quot;</span><span class="p">:</span> <span class="n">ds_temp</span><span class="p">[</span><span class="s1">&#39;depth (m)&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">data</span><span class="p">},</span>
+        <span class="n">dims</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;depth&quot;</span><span class="p">]</span>
+    <span class="p">)</span>
+    <span class="n">da_var</span> <span class="o">=</span> <span class="n">da_var</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="s1">&#39;var&#39;</span><span class="p">)</span>
+
+    <span class="c1"># put the single profiling to the 2D gridded dataarray</span>
+    <span class="n">da_var</span> <span class="o">=</span> <span class="n">da_var</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span>
+        <span class="n">depth</span><span class="o">=</span><span class="n">depth</span><span class="p">,</span>
+        <span class="n">method</span><span class="o">=</span><span class="s2">&quot;linear&quot;</span><span class="p">,</span>
+        <span class="n">kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;fill_value&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">},</span>
+    <span class="p">)</span>
+    <span class="n">da_transect</span><span class="p">[:,</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">da_var</span> 
+</pre></div>
+</div>
+</div>
+</div>
+<p>The gridded dataset that has the interpolated values put in is</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">da_transect</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="plotting-the-gridded-data">
+<h2>Plotting the gridded data<a class="headerlink" href="#plotting-the-gridded-data" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">da_transect</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">da_transect</span><span class="o">.</span><span class="n">notnull</span><span class="p">(),</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">yincrease</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s1">&#39;time&#39;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s1">&#39;depth&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./content/legacy/access_erddap"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#packages-used">Packages used</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#import-python-packages">Import python packages</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#access-ioos-glider-dac-tabledap-data">Access IOOS Glider DAC (TableDAP) data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#download-data-list">Download data list</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#picking-one-dataset-to-investigate-on-the-fly">Picking one dataset to investigate on the fly</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#preprocessing-the-data">Preprocessing the data</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-3d-plotting-function">Creating 3D plotting function</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#plotting-a-subset-of-the-dataset-and-focusing-on-single-variables">Plotting a subset of the dataset and focusing on single variables</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#showing-the-geopgraphic-location-of-the-glider-path">Showing the geopgraphic location of the glider path</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#converting-the-table-data-to-gridded-data">Converting the table data to gridded data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#plotting-the-gridded-data">Plotting the gridded data</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By NOAA CEFI data portal team
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

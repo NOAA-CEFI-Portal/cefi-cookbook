@@ -1,0 +1,919 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Accessing ERDDAP data with R &#8212; CEFI Data Cookbook</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'content/legacy/access_erddap/R_erddap';</script>
+    <link rel="icon" href="../../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="light">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../cefi_goal.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../../../_static/CEFI_logo_nobg.png" class="logo__image only-light" alt="CEFI Data Cookbook - Home"/>
+    <script>document.write(`<img src="../../../_static/CEFI_logo_nobg.png" class="logo__image only-dark" alt="CEFI Data Cookbook - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Dataset Overview</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../dataset_description/intro.html">Introduction</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../dataset_description/model_components.html">The CEFI Dataset components</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../dataset_description/regions.html">Regions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../dataset_description/experiment_type.html">Experiment types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../dataset_description/grids.html">Grids</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../dataset_description/file_folder_structure.html">Dataset folder and file structure</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Data Access</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../data_access/access_cefi.html">Where is the CEFI Data?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../data_access/access_cefi/finding_the_data_you_want.html">Interactive data availability matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../data_access/access_cefi/earthmover_catalog.html">Accessing datasets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../data_access/access_cefi/legacy_access_methods.html">Legacy Access Methods</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../data_access/access_cefi/python_get_cefi.html">Accessing CEFI data with Python (Regridded)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../data_access/access_cefi/python_get_cefi_continued.html">Accessing CEFI data with Python (Native Grid)</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../_sources/content/legacy/access_erddap/R_erddap.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Accessing ERDDAP data with R</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#packages-used">Packages used</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#import-r-packages">Import R packages</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#help-page-for-the-package-and-related-functions">Help page for the package and related functions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#direct-erddap-server-based-search-of-datasets">Direct ERDDAP server based search of datasets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#information-about-the-dataset">Information about the dataset</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#subsetting-and-download-to-local-memory">Subsetting and download to local memory</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#getting-all-dataset-information-in-a-erddap-server">Getting all dataset information in a ERDDAP server</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="accessing-erddap-data-with-r">
+<h1>Accessing ERDDAP data with R<a class="headerlink" href="#accessing-erddap-data-with-r" title="Link to this heading">#</a></h1>
+<p><a class="reference external" href="https://mybinder.org/v2/gh/NOAA-CEFI-Portal/cefi-cookbook/r-setup?urlpath=git-pull%3Frepo%3Dhttps%253A%252F%252Fgithub.com%252FNOAA-CEFI-Portal%252Fcefi-cookbook%26urlpath%3Dlab%252Ftree%252Fcefi-cookbook%252Fcontent%252Fdata_access%252Faccess_erddap%252FR_erddap.ipynb%26branch%3Dmain"><img alt="R Binder Badge" src="https://img.shields.io/badge/Launch-R_Binder-blue" /></a></p>
+<p>The following notebook is a quick demostration on how to use R to access the ERDDAP server data. This is designed for users that prefer the programing interface to be R. There are already couple of great resource related to preprocessing and visualizing data in R. Therefore, the notebook will not repeat that part of the code but focusing on how to accessing the data from a R interface. The resources is listed below</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><a class="reference external" href="http://cran.nexr.com/web/packages/rerddap/vignettes/Using_rerddap.html">http://cran.nexr.com/web/packages/rerddap/vignettes/Using_rerddap.html</a> (A detail introduction of rerddap package and show the visualization in many different datasets)</p></li>
+<li><p><a class="reference external" href="https://ioos.github.io/ioos_code_lab/content/code_gallery/data_access_notebooks/2017-08-01-xtractoR.html">https://ioos.github.io/ioos_code_lab/content/code_gallery/data_access_notebooks/2017-08-01-xtractoR.html</a> (use a different package called xtractomatic to access the ERDDAP data)</p></li>
+</ul>
+</div></blockquote>
+<div class="admonition alert alert-info">
+    <p class="admonition-title" style="font-weight:bold">Launch R in Jupyterlab</p>
+    In addition to the standard R code demonstrated below, our current interface leverages JupyterLab to execute R code using the R kernel. To enable this functionality, we utilize the environment.yml file to create a Conda/Mamba environment. The primary objective is to install the r-irkernel package within this environment.
+<p>This installation of r-irkernel through Conda/Mamba ensures that the R kernel becomes available as an option when launching JupyterLab. Selecting the R kernel empowers users to utilize the JupyterLab interface for running R code effortlessly.</p>
+</div><section id="packages-used">
+<h2>Packages used<a class="headerlink" href="#packages-used" title="Link to this heading">#</a></h2>
+<p>To use R to access the ERDDAP server directly from your R script or R-notebook, you will need</p>
+<ul class="simple">
+<li><p>rerddap</p></li>
+</ul>
+<p>There are couple of ways to install the <code class="docutils literal notranslate"><span class="pre">rerddap</span></code> package, here we provide two popular ways below</p>
+<ol class="arabic simple">
+<li><p>In the R environment, <code class="docutils literal notranslate"><span class="pre">install.packages('rerddap')</span></code></p></li>
+<li><p>In the conda environment for different package version control, <code class="docutils literal notranslate"><span class="pre">conda</span> <span class="pre">install</span> <span class="pre">r-rerddap</span></code> (many r package can be install this way by adding “r-” in front of the package name)</p></li>
+</ol>
+</section>
+<section id="import-r-packages">
+<h2>Import R packages<a class="headerlink" href="#import-r-packages" title="Link to this heading">#</a></h2>
+<p>The way to import packages to the current R environment is to use the <code class="docutils literal notranslate"><span class="pre">require</span></code> or <code class="docutils literal notranslate"><span class="pre">library</span></code> functions
+Both functions will import the package but with subtle different of</p>
+<blockquote>
+<div><p>The require() and library() functions can both be used to load packages in R, but they have one subtle difference:</p>
+<ul class="simple">
+<li><p>require() will output a warning if a package is not installed and then continue to execute the code.</p></li>
+<li><p>library() will output an error and stop the execution of the code.</p></li>
+</ul>
+</div></blockquote>
+<p>Detail explanation cna be find <a class="reference external" href="https://www.statology.org/r-require-vs-library/#:~:text=The%20require()%20and%20library,the%20execution%20of%20the%20code.">here</a></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">library</span><span class="p">(</span><span class="s">&quot;rerddap&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="help-page-for-the-package-and-related-functions">
+<h2>Help page for the package and related functions<a class="headerlink" href="#help-page-for-the-package-and-related-functions" title="Link to this heading">#</a></h2>
+<p>A great way to find information about the package directly in the R-notebook environment is to add the <code class="docutils literal notranslate"><span class="pre">?</span></code> in front of the package/function name</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="o">?</span><span class="n">rerddap</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html">
+<table style="width: 100%;"><tr><td>rerddap-package {rerddap}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>rerddap</h2>
+
+<h3>Description</h3>
+
+<p>General purpose R client for ERDDAP servers
+</p>
+
+
+<h3>ERDDAP info</h3>
+
+<p>NOAA's ERDDAP service holds many datasets of interest. It's built on top of
+OPenDAP. You can search for datasets via
+<code>ed_search()</code>, list datasets via <code>ed_datasets()</code>,
+get information on a single dataset via <code>info()</code>, then get
+data you want for either tabledap type via <code>tabledap()</code>, or
+for griddap type via <code>griddap()</code>
+</p>
+
+
+<h3>tabledap/griddap</h3>
+
+<p>tabledap and griddap have different interfaces to query for data, so
+<code>tabledap()</code> and <code>griddap()</code> are separated out as
+separate functions even though some of the internals are the same. In
+particular, with tabledap you can query on/subset all variables, whereas
+with gridddap, you can only query on/subset the dimension varibles (e.g.,
+latitude, longitude, altitude).
+</p>
+
+
+<h3>Data size</h3>
+
+<p>With griddap data via <code>griddap()</code> you can get a lot of
+data quickly. Try small searches of a dataset to start to get a sense for
+the data, then you can increase the amount of data you get. See
+<code>griddap()</code> for more details.
+</p>
+
+
+<h3>Caching</h3>
+
+<p><span class="pkg">rerddap</span> by default caches the requests you make, so that if you happen to
+make the same request again, the data is restored from the cache, rather than
+having to go out and retrieve it remotely.  For most applications, this is good,
+as it can speed things up when doing a lot of request in a script, and works
+because in most cases an ERDDAP request is &quot;idempotent&quot;.  This means that the
+the request will always return the same thing no matter what requests came
+before - it doesn't depend on state. However this is not true if the
+script uses either &quot;last&quot; in <code>griddap()</code> or &quot;now&quot; in <code>tabledap()</code> as these
+will return different values as time elapses and data are added to the
+datasets.  While it is desirable to have ERDDAP purely idempotent,  the
+&quot;last&quot; and &quot;now&quot; constructs are very helpful for people using ERDDAP
+in dashboards, webpages, regular input to models and the like, and the
+benefits far outweigh the problems.  However, if you are using either &quot;last&quot;
+or &quot;now&quot; in an <span class="pkg">rerddap</span> based script, you want to be very careful to
+clear the <span class="pkg">rerddap</span> cache, otherwise the request will be viewed as the
+same,  and the data from the last request, rather than the latest data,
+will be returned.
+</p>
+
+<hr /><div style="text-align: center;">[Package <em>rerddap</em> version 1.0.2 ]</div>
+</div></div></div>
+</div>
+<p>To find information about a function in a specific package</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="o">?</span><span class="n">rerddap</span><span class="o">::</span><span class="n">ed_search</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html">
+<table style="width: 100%;"><tr><td>ed_search {rerddap}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Search for ERDDAP tabledep or griddap datasets</h2>
+
+<h3>Description</h3>
+
+<p>Search for ERDDAP tabledep or griddap datasets
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>ed_search(
+  query,
+  page = NULL,
+  page_size = NULL,
+  which = "griddap",
+  url = eurl(),
+  ...
+)
+
+ed_datasets(which = "tabledap", url = eurl())
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr style="vertical-align: top;"><td><code>query</code></td>
+<td>
+<p>(character) Search terms</p>
+</td></tr>
+<tr style="vertical-align: top;"><td><code>page</code></td>
+<td>
+<p>(integer) Page number</p>
+</td></tr>
+<tr style="vertical-align: top;"><td><code>page_size</code></td>
+<td>
+<p>(integer) Results per page</p>
+</td></tr>
+<tr style="vertical-align: top;"><td><code>which</code></td>
+<td>
+<p>(character) One of tabledep or griddap.</p>
+</td></tr>
+<tr style="vertical-align: top;"><td><code>url</code></td>
+<td>
+<p>A URL for an ERDDAP server. Default:
+https://upwell.pfeg.noaa.gov/erddap/ - See <code>eurl()</code> for
+more information</p>
+</td></tr>
+<tr style="vertical-align: top;"><td><code>...</code></td>
+<td>
+<p>Curl options passed on to crul::verb-GET (must be
+named parameters)</p>
+</td></tr>
+</table>
+
+
+<h3>References</h3>
+
+<p>https://upwell.pfeg.noaa.gov/erddap/index.html
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>## Not run: 
+(out &lt;- ed_search(query='temperature'))
+out$alldata[[1]]
+(out &lt;- ed_search(query='size'))
+out$info
+
+# List datasets
+ed_datasets('table')
+ed_datasets('grid')
+
+# use a different ERDDAP server
+## Marine Institute (Ireland)
+ed_search("temperature", url = "http://erddap.marine.ie/erddap/")
+
+## End(Not run)
+</code></pre>
+
+<hr /><div style="text-align: center;">[Package <em>rerddap</em> version 1.0.2 ]</div>
+</div></div></div>
+</div>
+</section>
+<section id="direct-erddap-server-based-search-of-datasets">
+<h2>Direct ERDDAP server based search of datasets<a class="headerlink" href="#direct-erddap-server-based-search-of-datasets" title="Link to this heading">#</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">rerddap::ed_search</span></code> helps user search for data directly on a ERDDAP server. It give user an output of all dataset full names and the associated dataset_id which is important for the downloading. Here we demostrate the <code class="docutils literal notranslate"><span class="pre">ed_search</span></code> function with query of sea surface temperature (sst) dataset.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">whichSST</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">rerddap</span><span class="o">::</span><span class="nf">ed_search</span><span class="p">(</span><span class="n">query</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;sst&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">whichSST</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span># A tibble: 980 × 2
+   title                                                              dataset_id
+   &lt;chr&gt;                                                              &lt;chr&gt;     
+ 1 COBE SST Analysis (sst.mon.ltm.1981-2010), 1.0°, 0001              noaa_psl_…
+ 2 COBE SST Analysis (sst.mon.ltm.1991-2020), 1.0°, 0001              noaa_psl_…
+ 3 COBE SST Analysis (sst.mon.mean), 1.0°, 1891-present               noaa_psl_…
+ 4 HadISST Average Sea Surface Temperature, 1°, Global, Monthly, 187… erdHadISST
+ 5 HadISST Average Sea Surface Temperature, 1°, Global, Monthly, 187… erdHadISS…
+ 6 NOAA ERSSTv4 (in situ only), 2°, Global, Monthly, 1854-2020        nceiErsst…
+ 7 NOAA ERSSTv4 (in situ only), 2°, Global, Monthly, 1854-2020, Lon+… nceiErsst…
+ 8 NOAA ERSSTv5 (in situ only) (sst.mnmean), 2.0°, 1854-present       noaa_psl_…
+ 9 NOAA ERSSTv5 (in situ only) (sst.mon.ltm), 2.0°, 0001              noaa_psl_…
+10 NOAA ERSSTv5 (in situ only) (sst.mon.ltm.1981-2010), 2.0°, 0001    noaa_psl_…
+# ℹ 970 more rows
+</pre></div>
+</div>
+</div>
+</div>
+<p>If the url argument is not specified, the search will be the default ERDDAP server which is located at <a class="reference external" href="https://coastwatch.pfeg.noaa.gov/erddap/index.html"> NOAA NMFS SWFSC ERD</a>. To switch from the default server to a specific server, one can set the server url manually in one of the argument as the following.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">whichSST2</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">rerddap</span><span class="o">::</span><span class="nf">ed_search</span><span class="p">(</span><span class="n">query</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;sst&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;https://erddap.ifremer.fr/erddap/&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Once the url is changed to other server, a different set of SST dataset can been seen below.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">whichSST2</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span># A tibble: 2 × 2
+  title                        dataset_id                    
+  &lt;chr&gt;                        &lt;chr&gt;                         
+1 Daily MUR SST, Final product SST_Anomalies_Caledonie       
+2 Global Odyssea SST Analysis  IFR-L4-SSTfnd-ODYSSEA-GLOB_010
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="information-about-the-dataset">
+<h2>Information about the dataset<a class="headerlink" href="#information-about-the-dataset" title="Link to this heading">#</a></h2>
+<p>For a quick peek of the data meta data, one can also use the <code class="docutils literal notranslate"><span class="pre">info</span></code> function</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">info</span><span class="p">(</span><span class="s">&#39;SST_Anomalies_Caledonie&#39;</span><span class="p">,</span><span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;https://erddap.ifremer.fr/erddap/&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;ERDDAP info&gt; SST_Anomalies_Caledonie 
+ Base URL: https://erddap.ifremer.fr/erddap 
+ Dataset Type: griddap 
+ Dimensions (range):  
+     time: (2014-01-16T09:00:00Z, 2021-12-16T09:00:00Z) 
+     latitude: (-27.0, -14.01) 
+     longitude: (155.01, 175.01) 
+ Variables:  
+     analysed_sst: 
+         Units: kelvin 
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="subsetting-and-download-to-local-memory">
+<h2>Subsetting and download to local memory<a class="headerlink" href="#subsetting-and-download-to-local-memory" title="Link to this heading">#</a></h2>
+<p>Here we focus on downloading a gridded dataset in the default ERDDAP server and subsetting it in the notebook.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">sstInfo</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">info</span><span class="p">(</span><span class="s">&#39;nceiErsstv5_LonPM180&#39;</span><span class="p">)</span>
+<span class="n">erSST</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">griddap</span><span class="p">(</span><span class="n">sstInfo</span><span class="p">,</span><span class="w"> </span><span class="n">latitude</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">22</span><span class="n">.</span><span class="p">,</span><span class="w"> </span><span class="m">51</span><span class="n">.</span><span class="p">),</span><span class="w"> </span><span class="n">longitude</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">-140</span><span class="n">.</span><span class="p">,</span><span class="w"> </span><span class="m">-105</span><span class="p">),</span><span class="w"> </span><span class="n">time</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;2017-01-01&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;2017-01-02&quot;</span><span class="p">),</span><span class="w"> </span><span class="n">fields</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&#39;ssta&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>info() output passed to x; setting base url to: https://upwell.pfeg.noaa.gov/erddap
+</pre></div>
+</div>
+</div>
+</div>
+<p>erSST</p>
+<p>The data can be viewed or used in the form of a data frame in R as following</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">erSST</span><span class="o">$</span><span class="n">data</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><table class="dataframe">
+<caption>A data.frame: 304 × 5</caption>
+<thead>
+	<tr><th scope=col>longitude</th><th scope=col>latitude</th><th scope=col>depth</th><th scope=col>time</th><th scope=col>ssta</th></tr>
+	<tr><th scope=col>&lt;dbl[1d]&gt;</th><th scope=col>&lt;dbl[1d]&gt;</th><th scope=col>&lt;dbl[1d]&gt;</th><th scope=col>&lt;chr&gt;</th><th scope=col>&lt;dbl&gt;</th></tr>
+</thead>
+<tbody>
+	<tr><td>-140</td><td>22</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>0.4975815</td></tr>
+	<tr><td>-138</td><td>22</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>0.5484982</td></tr>
+	<tr><td>-136</td><td>22</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>0.6286888</td></tr>
+	<tr><td>-134</td><td>22</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>0.6980591</td></tr>
+	<tr><td>-132</td><td>22</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>0.7338963</td></tr>
+	<tr><td>-130</td><td>22</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>0.7631321</td></tr>
+	<tr><td>-128</td><td>22</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>0.8205128</td></tr>
+	<tr><td>-126</td><td>22</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>0.8727989</td></tr>
+	<tr><td>-124</td><td>22</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>0.8595047</td></tr>
+	<tr><td>-122</td><td>22</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>0.7678528</td></tr>
+	<tr><td>-120</td><td>22</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>0.6379509</td></tr>
+	<tr><td>-118</td><td>22</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>0.5156460</td></tr>
+	<tr><td>-116</td><td>22</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>0.3866863</td></tr>
+	<tr><td>-114</td><td>22</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>0.3033581</td></tr>
+	<tr><td>-112</td><td>22</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>0.2495575</td></tr>
+	<tr><td>-110</td><td>22</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>0.2187004</td></tr>
+	<tr><td>-108</td><td>22</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>0.2276649</td></tr>
+	<tr><td>-106</td><td>22</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>0.2507744</td></tr>
+	<tr><td>-104</td><td>22</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>      NaN</td></tr>
+	<tr><td>-140</td><td>24</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>0.5302029</td></tr>
+	<tr><td>-138</td><td>24</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>0.5568810</td></tr>
+	<tr><td>-136</td><td>24</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>0.5974770</td></tr>
+	<tr><td>-134</td><td>24</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>0.6192532</td></tr>
+	<tr><td>-132</td><td>24</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>0.6023712</td></tr>
+	<tr><td>-130</td><td>24</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>0.5866547</td></tr>
+	<tr><td>-128</td><td>24</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>0.6152802</td></tr>
+	<tr><td>-126</td><td>24</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>0.6616249</td></tr>
+	<tr><td>-124</td><td>24</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>0.6624088</td></tr>
+	<tr><td>-122</td><td>24</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>0.6034908</td></tr>
+	<tr><td>-120</td><td>24</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>0.5108833</td></tr>
+	<tr><td>⋮</td><td>⋮</td><td>⋮</td><td>⋮</td><td>⋮</td></tr>
+	<tr><td>-124</td><td>50</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>0.3266554</td></tr>
+	<tr><td>-122</td><td>50</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>      NaN</td></tr>
+	<tr><td>-120</td><td>50</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>      NaN</td></tr>
+	<tr><td>-118</td><td>50</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>      NaN</td></tr>
+	<tr><td>-116</td><td>50</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>      NaN</td></tr>
+	<tr><td>-114</td><td>50</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>      NaN</td></tr>
+	<tr><td>-112</td><td>50</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>      NaN</td></tr>
+	<tr><td>-110</td><td>50</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>      NaN</td></tr>
+	<tr><td>-108</td><td>50</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>      NaN</td></tr>
+	<tr><td>-106</td><td>50</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>      NaN</td></tr>
+	<tr><td>-104</td><td>50</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>      NaN</td></tr>
+	<tr><td>-140</td><td>52</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>0.1538076</td></tr>
+	<tr><td>-138</td><td>52</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>0.1613760</td></tr>
+	<tr><td>-136</td><td>52</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>0.1883817</td></tr>
+	<tr><td>-134</td><td>52</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>0.2515111</td></tr>
+	<tr><td>-132</td><td>52</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>0.3357005</td></tr>
+	<tr><td>-130</td><td>52</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>0.3924646</td></tr>
+	<tr><td>-128</td><td>52</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>0.4165292</td></tr>
+	<tr><td>-126</td><td>52</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>      NaN</td></tr>
+	<tr><td>-124</td><td>52</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>      NaN</td></tr>
+	<tr><td>-122</td><td>52</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>      NaN</td></tr>
+	<tr><td>-120</td><td>52</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>      NaN</td></tr>
+	<tr><td>-118</td><td>52</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>      NaN</td></tr>
+	<tr><td>-116</td><td>52</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>      NaN</td></tr>
+	<tr><td>-114</td><td>52</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>      NaN</td></tr>
+	<tr><td>-112</td><td>52</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>      NaN</td></tr>
+	<tr><td>-110</td><td>52</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>      NaN</td></tr>
+	<tr><td>-108</td><td>52</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>      NaN</td></tr>
+	<tr><td>-106</td><td>52</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>      NaN</td></tr>
+	<tr><td>-104</td><td>52</td><td>0</td><td>2017-01-15T00:00:00Z</td><td>      NaN</td></tr>
+</tbody>
+</table>
+</div></div>
+</div>
+</section>
+<section id="getting-all-dataset-information-in-a-erddap-server">
+<h2>Getting all dataset information in a ERDDAP server<a class="headerlink" href="#getting-all-dataset-information-in-a-erddap-server" title="Link to this heading">#</a></h2>
+<p>The following steps show the way of listing out all dataset that is available in a ERDDAP using the tabledap function.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">urlBase</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">&quot;https://gliders.ioos.us/erddap/&quot;</span>
+<span class="n">dataInfo</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">rerddap</span><span class="o">::</span><span class="nf">info</span><span class="p">(</span><span class="s">&quot;allDatasets&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">urlBase</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">allGlider</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">tabledap</span><span class="p">(</span><span class="n">dataInfo</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>info() output passed to x; setting base url to: https://gliders.ioos.us/erddap
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">allGlider</span><span class="p">[</span><span class="m">0</span><span class="o">:</span><span class="m">10</span><span class="p">,</span><span class="m">0</span><span class="o">:</span><span class="m">3</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><table class="dataframe">
+<caption>A tabledap: 10 × 3</caption>
+<thead>
+	<tr><th></th><th scope=col>datasetID</th><th scope=col>accessible</th><th scope=col>institution</th></tr>
+	<tr><th></th><th scope=col>&lt;chr&gt;</th><th scope=col>&lt;chr&gt;</th><th scope=col>&lt;chr&gt;</th></tr>
+</thead>
+<tbody>
+	<tr><th scope=row>2</th><td>allDatasets                 </td><td>public</td><td>IOOS Glider DAC                                      </td></tr>
+	<tr><th scope=row>3</th><td><span style=white-space:pre-wrap>amelia-20180501T0000        </span></td><td>public</td><td>Virginia Institute of Marine Science - William &amp; Mary</td></tr>
+	<tr><th scope=row>4</th><td><span style=white-space:pre-wrap>amelia-20200825T1929        </span></td><td>public</td><td>Virginia Institute of Marine Science - William &amp; Mary</td></tr>
+	<tr><th scope=row>5</th><td><span style=white-space:pre-wrap>amelia-20201015T1436        </span></td><td>public</td><td>Virginia Institute of Marine Science - William &amp; Mary</td></tr>
+	<tr><th scope=row>6</th><td>amlr01-20181216T0641-delayed</td><td>public</td><td>NOAA SWFSC Antarctic Ecosystem Research Division     </td></tr>
+	<tr><th scope=row>7</th><td>amlr01-20191206T0452-delayed</td><td>public</td><td>NOAA SWFSC Antarctic Ecosystem Research Division     </td></tr>
+	<tr><th scope=row>8</th><td>amlr02-20181211T1233-delayed</td><td>public</td><td>NOAA SWFSC Antarctic Ecosystem Research Division     </td></tr>
+	<tr><th scope=row>9</th><td>amlr02-20191206T1236-delayed</td><td>public</td><td>NOAA SWFSC Antarctic Ecosystem Research Division     </td></tr>
+	<tr><th scope=row>10</th><td>amlr03-20191206T0529-delayed</td><td>public</td><td>NOAA SWFSC Antarctic Ecosystem Research Division     </td></tr>
+	<tr><th scope=row>11</th><td>angus-20190522T0000         </td><td>public</td><td>Skidaway Institute of Oceanography                   </td></tr>
+</tbody>
+</table>
+</div></div>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "r"
+        },
+        kernelOptions: {
+            name: "ir",
+            path: "./content/legacy/access_erddap"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'ir'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#packages-used">Packages used</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#import-r-packages">Import R packages</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#help-page-for-the-package-and-related-functions">Help page for the package and related functions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#direct-erddap-server-based-search-of-datasets">Direct ERDDAP server based search of datasets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#information-about-the-dataset">Information about the dataset</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#subsetting-and-download-to-local-memory">Subsetting and download to local memory</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#getting-all-dataset-information-in-a-erddap-server">Getting all dataset information in a ERDDAP server</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By NOAA CEFI data portal team
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

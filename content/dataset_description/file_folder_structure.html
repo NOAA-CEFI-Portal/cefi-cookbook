@@ -1,0 +1,698 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Dataset folder and file structure &#8212; CEFI Data Cookbook</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'content/dataset_description/file_folder_structure';</script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Where is the CEFI Data?" href="../data_access/access_cefi.html" />
+    <link rel="prev" title="Grids" href="grids.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="light">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../cefi_goal.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../../_static/CEFI_logo_nobg.png" class="logo__image only-light" alt="CEFI Data Cookbook - Home"/>
+    <script>document.write(`<img src="../../_static/CEFI_logo_nobg.png" class="logo__image only-dark" alt="CEFI Data Cookbook - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Dataset Overview</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="intro.html">Introduction</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="model_components.html">The CEFI Dataset components</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="regions.html">Regions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="experiment_type.html">Experiment types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="grids.html">Grids</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Dataset folder and file structure</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Data Access</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../data_access/access_cefi.html">Where is the CEFI Data?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data_access/access_cefi/finding_the_data_you_want.html">Interactive data availability matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data_access/access_cefi/earthmover_catalog.html">Accessing datasets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data_access/access_cefi/legacy_access_methods.html">Legacy Access Methods</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../data_access/access_cefi/python_get_cefi.html">Accessing CEFI data with Python (Regridded)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data_access/access_cefi/python_get_cefi_continued.html">Accessing CEFI data with Python (Native Grid)</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/content/dataset_description/file_folder_structure.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Dataset folder and file structure</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#earthmover-structure">Earthmover structure</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#legacy-structure">Legacy structure</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#component-options">Component options</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#region">Region</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#experiment-type-experiment-type">Experiment type (experiment_type)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#spatial-grid-type-grid-type">Spatial grid type (grid_type)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#temporal-archiving-grid-output-frequency">Temporal archiving grid (output_frequency)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#subdomain">Subdomain</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#release">Release</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#forecast-ensemble-indicator">Forecast ensemble indicator</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#run-span-or-initialization-date">Run span or initialization date</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#parent-model-and-climate-forcing-scenario">Parent model and climate forcing scenario</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="dataset-folder-and-file-structure">
+<span id="sec-dataset-filefolder"></span><h1>Dataset folder and file structure<a class="headerlink" href="#dataset-folder-and-file-structure" title="Link to this heading">#</a></h1>
+<p>All CEFI datasets are organized around the components described in the previous sections.  Depending on whether you’re accessing it through Earthmover or the legacy sites, the exact details vary a bit.</p>
+<section id="earthmover-structure">
+<h2>Earthmover structure<a class="headerlink" href="#earthmover-structure" title="Link to this heading">#</a></h2>
+<p>The Earthmover datasets are first subdivided at the Marketplace dataset level based on region and experiment type.  These follow the naming scheme:</p>
+<p><code class="docutils literal notranslate"><span class="pre">&lt;region&gt;-&lt;experiment_type&gt;</span></code></p>
+<p>Within each dataset, data variables are grouped into two levels based on the spatial and temporal grids:</p>
+<p><code class="docutils literal notranslate"><span class="pre">&lt;spatial_grid/output_frequency&gt;</span></code></p>
+<!-- TODO-KK: How will we handle releases?  Tags?  Branches? -->
+</section>
+<section id="legacy-structure">
+<h2>Legacy structure<a class="headerlink" href="#legacy-structure" title="Link to this heading">#</a></h2>
+<p>The original CEFI directory structure was organized hierarchically as follows:</p>
+<p><code class="docutils literal notranslate"><span class="pre">&lt;region&gt;/&lt;subdomain&gt;/&lt;experiment_type&gt;/&lt;output_frequency&gt;/&lt;grid_type&gt;/&lt;release&gt;/</span></code></p>
+<p>All folder name components use the “Legacy Long” options from the tables below.</p>
+<p>Within each folder, files were named using similar components, but using the “Legacy Short” options, as follows:</p>
+<p>Hindcasts:</p>
+<p><code class="docutils literal notranslate"><span class="pre">&lt;variable_name&gt;.&lt;region&gt;.&lt;subdomain&gt;.&lt;experiment_type&gt;.&lt;output_frequency&gt;.&lt;grid_type&gt;.&lt;release&gt;.YYYY0M-YYYY0M.nc</span></code></p>
+<p>Forecasts:</p>
+<p><code class="docutils literal notranslate"><span class="pre">&lt;variable_name&gt;.&lt;region&gt;.&lt;subdomain&gt;.&lt;experiment_type&gt;.&lt;output_frequency&gt;.&lt;grid_type&gt;.&lt;release&gt;.&lt;ens&gt;.iYYYY0M</span></code></p>
+<p>Multi-decadal outlooks:</p>
+<p><code class="docutils literal notranslate"><span class="pre">&lt;variable_name&gt;.&lt;region&gt;.&lt;subdomain&gt;.&lt;experiment_type&gt;.&lt;output_frequency&gt;.&lt;grid_type&gt;.&lt;release&gt;.&lt;scenario&gt;.YYYY-YYYY</span></code></p>
+<!-- TODO-KK: this projection naming scheme doesn't include parent model... update? -->
+</section>
+<section id="component-options">
+<h2>Component options<a class="headerlink" href="#component-options" title="Link to this heading">#</a></h2>
+<section id="region">
+<h3>Region<a class="headerlink" href="#region" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="tab-regions">
+<caption><span class="caption-number">Table 1 </span><span class="caption-text">Regions: region</span><a class="headerlink" href="#tab-regions" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Earthmover</p></th>
+<th class="head"><p>Legacy Long</p></th>
+<th class="head"><p>Legacy Short</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nwa12</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">northwest_atlantic</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nwa</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">nep10k</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">northeast_pacific</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nep</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">arc11k</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">arctic</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">arc</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hic6k</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pacific_islands</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pci</span></code></p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">great_lakes</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">glk</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="experiment-type-experiment-type">
+<h3>Experiment type (experiment_type)<a class="headerlink" href="#experiment-type-experiment-type" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="tab-experiments">
+<caption><span class="caption-number">Table 2 </span><span class="caption-text">Experiment types: experiment_type</span><a class="headerlink" href="#tab-experiments" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Earthmover</p></th>
+<th class="head"><p>Legacy Long</p></th>
+<th class="head"><p>Legacy Short</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hindcast</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hindcast</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hcast</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">seasonal-forecast</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">seasonal_forecast</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ss_fcast</span></code></p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">seasonal_forecast_initialization</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ss_fcast_init</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">seasonal-reforecast</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">seasonal_reforecast</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ss_refcast</span></code></p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">decadal_forecast_initialization</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dc_fcast_init</span></code></p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">decadal_forecast</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dc_fcast</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">multi-decadal-outlook</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">multi_decadal_outlook</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">multi_decade</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="spatial-grid-type-grid-type">
+<h3>Spatial grid type (grid_type)<a class="headerlink" href="#spatial-grid-type-grid-type" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="tab-gridspace">
+<caption><span class="caption-number">Table 3 </span><span class="caption-text">Spatial grid: grid_type</span><a class="headerlink" href="#tab-gridspace" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Earthmover</p></th>
+<th class="head"><p>Legacy Long</p></th>
+<th class="head"><p>Legacy Short</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">native</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">raw</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">raw</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">regrid</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">regrid</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">regrid</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="temporal-archiving-grid-output-frequency">
+<h3>Temporal archiving grid (output_frequency)<a class="headerlink" href="#temporal-archiving-grid-output-frequency" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id1">
+<caption><span class="caption-number">Table 4 </span><span class="caption-text">Temporal archiving grid: output_frequency</span><a class="headerlink" href="#id1" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Earthmover</p></th>
+<th class="head"><p>Legacy Long</p></th>
+<th class="head"><p>Legacy Short</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">daily</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">daily</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">daily</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">monthly</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">monthly</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">monthly</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">yearly</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">yearly</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">yearly</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">static</span></code></p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="subdomain">
+<h3>Subdomain<a class="headerlink" href="#subdomain" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id2">
+<caption><span class="caption-number">Table 5 </span><span class="caption-text">Subdomain: subdomain</span><a class="headerlink" href="#id2" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Earthmover</p></th>
+<th class="head"><p>Legacy Long</p></th>
+<th class="head"><p>Legacy Short</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">full_domain</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">full</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="release">
+<h3>Release<a class="headerlink" href="#release" title="Link to this heading">#</a></h3>
+<p>Releases follow a calendar versioning scheme, with the format <code class="docutils literal notranslate"><span class="pre">rYYYYMMDD</span></code>, where the date corresponds to the date a a simulation was <em>uploaded</em> to the public portal.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The release naming scheme is currently being revisited.</p>
+</div>
+<!-- TODO-KK: describe release naming -->
+</section>
+<section id="forecast-ensemble-indicator">
+<h3>Forecast ensemble indicator<a class="headerlink" href="#forecast-ensemble-indicator" title="Link to this heading">#</a></h3>
+<!-- TODO-KK: what does the enss portion of the file name indicate?-->
+</section>
+<section id="run-span-or-initialization-date">
+<h3>Run span or initialization date<a class="headerlink" href="#run-span-or-initialization-date" title="Link to this heading">#</a></h3>
+<p>In the legacy naming scheme, files include an indication of the time period they cover.</p>
+<p>For hindcasts, the files include a simulation span following the format <code class="docutils literal notranslate"><span class="pre">YYYYMM-YYYYMM</span></code> indicating the starting and ending year/month of the simulation.</p>
+<p>Multidecadal outlooks also indicate the starting and ending time, but only indicating the years: <code class="docutils literal notranslate"><span class="pre">YYYY-YYYY</span></code>.</p>
+<p>Seasonal forecast simulations are labeled with their initialization year/month, <code class="docutils literal notranslate"><span class="pre">iYYYY</span></code>.  All seasonal forecasts extend 12 months so the end time is implied.</p>
+</section>
+<section id="parent-model-and-climate-forcing-scenario">
+<h3>Parent model and climate forcing scenario<a class="headerlink" href="#parent-model-and-climate-forcing-scenario" title="Link to this heading">#</a></h3>
+<p>Multidecadal outlook simulations can be forced by a variety of CMIP6-derived parent models and shared socioeconomic pathways (SSPs).  In the legacy naming scheme, parent model is currently not noted, but the SSP is included in the name.</p>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./content/dataset_description"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="grids.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Grids</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../data_access/access_cefi.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Where is the CEFI Data?</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#earthmover-structure">Earthmover structure</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#legacy-structure">Legacy structure</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#component-options">Component options</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#region">Region</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#experiment-type-experiment-type">Experiment type (experiment_type)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#spatial-grid-type-grid-type">Spatial grid type (grid_type)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#temporal-archiving-grid-output-frequency">Temporal archiving grid (output_frequency)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#subdomain">Subdomain</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#release">Release</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#forecast-ensemble-indicator">Forecast ensemble indicator</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#run-span-or-initialization-date">Run span or initialization date</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#parent-model-and-climate-forcing-scenario">Parent model and climate forcing scenario</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By NOAA CEFI data portal team
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -1,4 +1,7 @@
-# Changing, Ecosystems, and Fisheries Initiative (CEFI)
+# The Changing Ecosystems and Fisheries Initiative (CEFI)
+
+<!-- TODO-KK: This text should be updated to mirror the landing page text used for the NODD dataset, Earthmover NOAA-CEI landing page, etc.
+Status: currently awaiting final draft from CEFI leadership (Charlie Stock) -->
 
 ## The Challenge
 Long term change is significantly impacting the nation’s valuable marine and Great Lakes ecosystems, fisheries and the many people, communities, and economies that depend upon them. Warming oceans, rising seas, melting sea ice and increasing acidification are affecting ecosystem structure and the distribution and abundance of marine species in many regions.

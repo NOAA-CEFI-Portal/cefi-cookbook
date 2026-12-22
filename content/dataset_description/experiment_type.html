@@ -1,0 +1,597 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Experiment types &#8212; CEFI Data Cookbook</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'content/dataset_description/experiment_type';</script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Grids" href="grids.html" />
+    <link rel="prev" title="Regions" href="regions.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="light">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../cefi_goal.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../../_static/CEFI_logo_nobg.png" class="logo__image only-light" alt="CEFI Data Cookbook - Home"/>
+    <script>document.write(`<img src="../../_static/CEFI_logo_nobg.png" class="logo__image only-dark" alt="CEFI Data Cookbook - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Dataset Overview</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="intro.html">Introduction</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="model_components.html">The CEFI Dataset components</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="regions.html">Regions</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Experiment types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="grids.html">Grids</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="file_folder_structure.html">Dataset folder and file structure</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Data Access</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../data_access/access_cefi.html">Where is the CEFI Data?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data_access/access_cefi/finding_the_data_you_want.html">Interactive data availability matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data_access/access_cefi/earthmover_catalog.html">Accessing datasets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data_access/access_cefi/legacy_access_methods.html">Legacy Access Methods</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../data_access/access_cefi/python_get_cefi.html">Accessing CEFI data with Python (Regridded)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data_access/access_cefi/python_get_cefi_continued.html">Accessing CEFI data with Python (Native Grid)</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/content/dataset_description/experiment_type.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Experiment types</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hindcasts">Hindcasts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#forecasts">Forecasts</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#seasonal-forecasts">Seasonal forecasts</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#seasonal-retrospective-forecasts-reforecasts">Seasonal retrospective forecasts (reforecasts)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#seasonal-forecast-initializations-partial-year-hindcast">Seasonal forecast initializations (partial year hindcast)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#decadal-forecasts">Decadal forecasts</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#decadal-forecast-initializations">Decadal forecast initializations</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-decadal-outlooks">Multi-decadal outlooks</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#historical">Historical</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ssps">SSPs</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="experiment-types">
+<span id="sec-dataset-experiments"></span><h1>Experiment types<a class="headerlink" href="#experiment-types" title="Link to this heading">#</a></h1>
+<p>Regional model configurations can be used to run a wide variety of different types of simulations.  This is accomplished by using different datasets as the input forcing for the models.</p>
+<p>A regional ocean model always requires external input to prescribe what is happening at the surface and lateral boundaries. That input usually comes from the output of a larger- and coarser-scale global model or a reanalysis that combines a model with observations.  These boundary conditions play a strong driving role in any simulation, and a regional model will inherit some of both the skill and biases of its parent model/reanalysis.</p>
+<p>A regional model is more than just a high-resolution filter for the parent model, though; it can resolve dynamics not possible at a coarser scale, and also can add new processes not present in the parent (for example, extra biological complexity).  This can alleviate biases from the parent model.  But at the same time, some biases can be amplified in the regional model output.  The resulting features in a regional model will always be a combination of the parent model’s dynamics and its own internal dynamics.</p>
+<p>The CEFI model configurations have been (or will be) used to run simulations across different time scales, including hindcasts, forecasts, and long-term outlooks.  Here, we describe each of these.</p>
+<section id="hindcasts">
+<h2>Hindcasts<a class="headerlink" href="#hindcasts" title="Link to this heading">#</a></h2>
+<p>Hindcast simulations are intended to represent historical periods with as much accuracy as possible, and with direct year-to-year correspondence to real-world events.  They are primarily forced by reanalyses or other observation-based datasets.</p>
+<p>Hindcasts can be used to measure the skill of the model compared to observations.  They also play many roles in research and ecosystem management: to fill in spatiotemporal gaps in observations, to provide a physical basis to drive fisheries and other ecosystem models, to initialize forecasts, and many more.</p>
+<p>Note that the CEFI hindcast simulations do not themselves assimilate observations; they are simply forced by a data-assimilative parent model.</p>
+<p>More info:</p>
+<ul class="simple">
+<li><p><span class="bibtex-citation" id="id1">Ross <em>et al.</em> [<a class="reference internal" href="#id13" title="Andrew C. Ross, Charles A. Stock, Alistair Adcroft, Enrique Curchitser, Robert Hallberg, Matthew J. Harrison, Katherine Hedstrom, Niki Zadeh, Michael Alexander, Wenhao Chen, Elizabeth J. Drenkard, Hubert Du Pontavice, Raphael Dussin, Fabian Gomez, Jasmin G. John, Dujuan Kang, Diane Lavoie, Laure Resplandy, Alizée Roobaert, Vincent Saba, Sang-Ik Shin, Samantha Siedlecki, and James Simkins. A high-resolution physical–biogeochemical model for marine resource applications in the northwest Atlantic (MOM6-COBALT-NWA12 v1.0). Geoscientific Model Development, 16(23):6943–6985, November 2023. URL: https://gmd.copernicus.org/articles/16/6943/2023/ (visited on 2024-06-04), doi:10.5194/gmd-16-6943-2023.">2023</a>]</span>: NWA12 domain configuration and hindcast simulation documentation paper</p></li>
+<li><p><span class="bibtex-citation" id="id2">Drenkard <em>et al.</em> [<a class="reference internal" href="#id7" title="Elizabeth J. Drenkard, Charles A. Stock, Andrew C. Ross, Yi-Cheng Teng, Theresa Cordero, Wei Cheng, Alistair Adcroft, Enrique Curchitser, Raphael Dussin, Robert Hallberg, Claudine Hauri, Katherine Hedstrom, Albert Hermann, Michael G. Jacox, Kelly A. Kearney, Rémi Pagès, Darren J. Pilcher, Mercedes Pozo Buil, Vivek Seelanki, and Niki Zadeh. A regional physical–biogeochemical ocean model for marine resource applications in the Northeast Pacific (MOM6-COBALT-NEP10k v1.0). Geoscientific Model Development, 18(16):5245–5290, August 2025. URL: https://gmd.copernicus.org/articles/18/5245/2025/ (visited on 2025-09-05), doi:10.5194/gmd-18-5245-2025.">2025</a>]</span>: NEP10k domain configuration and hindcast simulation documentation paper</p></li>
+</ul>
+<!-- Negrete Gacia et al. (https://doi.org/10.5194/egusphere-2026-1877): HIC6k, in discussions -->
+</section>
+<section id="forecasts">
+<h2>Forecasts<a class="headerlink" href="#forecasts" title="Link to this heading">#</a></h2>
+<p>Forecast simulations simulate future periods.  The CEFI project includes both seasonal and decadal forecasts, with a few associated simulation types each.</p>
+<section id="seasonal-forecasts">
+<h3>Seasonal forecasts<a class="headerlink" href="#seasonal-forecasts" title="Link to this heading">#</a></h3>
+<p>CEFI seasonal forecasts predict conditions 0-12 months into the future.  They are released 4 times per year (initialized on January 1, April 1, July 1, and October 1 of each year).</p>
+<p>The CEFI seasonal forecasts are driven by GFDL’s SPEAR (<strong>S</strong>eamless System for <strong>P</strong>rediction and <strong>EA</strong>rth System <strong>R</strong>esearch) model, a global configuration of the MOM6 ocean model, LM4 land model, and SIS2 sea ice model designed with seasonal to decadal time scales in mind.  CEFI seasonal forecast forcings use the SPEAR_MED configuration, which has 0.5-deg atmospheric resolution and 1-deg ocean resolution.</p>
+<p>While initial conditions strive to match real-world conditions at the forecast starting time, the remainder of the simulation is free-running.</p>
+<p>Due to the chaotic nature of the Earth system, very small differences in conditions at one time can lead to large differences in future values.  The SPEAR simulations account for this by running multiple forecast simulations with slight differences in their initial conditions, producing an ensemble of forecasts that can be used to quantify the uncertainty of predictions. The CEFI regional seasonal forecasts downscale 10 of these ensemble members for each seasonal forecast initialization date.</p>
+</section>
+<section id="seasonal-retrospective-forecasts-reforecasts">
+<h3>Seasonal retrospective forecasts (reforecasts)<a class="headerlink" href="#seasonal-retrospective-forecasts-reforecasts" title="Link to this heading">#</a></h3>
+<p>Retropective forecasts are simply forecasts initialized at a past date.  They use the same model framework and SPEAR-based forcing as the seasonal forecasts.</p>
+<p>Retrospective forecasts are primarily used to skill test a forecast model.  By comparing the suite of reforecasts to observations (or to a hindcast), one can quantify the model’s ability to forecast features of interest.</p>
+<p>More info:</p>
+<ul class="simple">
+<li><p><span class="bibtex-citation" id="id3">Ross <em>et al.</em> [<a class="reference internal" href="#id14" title="Andrew C Ross, Charles A Stock, Vimal Koul, Thomas L Delworth, Feiyu Lu, Andrew Wittenberg, and Michael A Alexander. Dynamically downscaled seasonal ocean forecasts for north american east coast ecosystems. Ocean Sci., 20(6):1631–1656, December 2024. doi:10.5194/os-20-1631-2024.">2024</a>]</span>: NWA12 seasonal forecast skill assessment</p></li>
+</ul>
+<!-- Jacox et al. (https://doi.org/10.5194/egusphere-2026-5844): NEP10k, in discussions -->
+</section>
+<section id="seasonal-forecast-initializations-partial-year-hindcast">
+<h3>Seasonal forecast initializations (partial year hindcast)<a class="headerlink" href="#seasonal-forecast-initializations-partial-year-hindcast" title="Link to this heading">#</a></h3>
+<p>The CEFI seasonal forecasts are initialized from a hindcast simulation, rather than directly from observations.  This allows the starting conditions to be as close to real-world as possible while avoiding spinup artifacts that would arise from starting from a reanalysis product directly.</p>
+<p>The CEFI hindcast simulations are updated once per year, while forecasts are produced four times per year.  The seasonal forecast initializations extend the hindcasts from the end of the last annual hindcast release to the starting date of the forecast.  While very similar in their configurations to the hindcasts themselves, these updates differ from the yearly hindcasts in that they 1) require the use of some interim data products (e.g., the GLOAF Analysis and Forecast product replaces the GLORYS Reanalysis product for later-season ocean boundary conditions) and 2) they apply gentle nudging towards the renanalysis-based ocean conditions used to initialize the SPEAR model itself.</p>
+<p>In addition to their use as forecast initialization, data from these simulations may be used to get more recent estimates of ocean and biogeochemical conditions.  However, users should keep in mind the interim nature of the forcing used for these simulations, and it is recommended that they replace use of these partial-year hindcasts with their full-year hindcast counterparts as soon as those become available.</p>
+</section>
+</section>
+<section id="decadal-forecasts">
+<h2>Decadal forecasts<a class="headerlink" href="#decadal-forecasts" title="Link to this heading">#</a></h2>
+<p>CEFI decadal forecasts predict conditions 0-10 years into the future.  They are released once per year.</p>
+<p>Like the seasonal forecasts, the CEFI decadal forecast input forcing comes from the SPEAR model, but using the slightly lower-atmospheric-resolution SPEAR_LO configuration that is optimized for longer simulations.</p>
+<p>Like the seasonal forecasts, each decadal forecast includes a 10-member ensemble to account for uncertainty.</p>
+<p>More info:</p>
+<ul class="simple">
+<li><p><span class="bibtex-citation" id="id4">Koul <em>et al.</em> [<a class="reference internal" href="#id15" title="Vimal Koul, Andrew C Ross, Charles Stock, Liping Zhang, Thomas Delworth, and Andrew Wittenberg. A predicted pause in the rapid warming of the northwest atlantic shelf in the coming decade. Geophys. Res. Lett., September 2024. doi:10.1029/2024GL110946.">2024</a>]</span>: NWA decadal forecast paper</p></li>
+</ul>
+<section id="decadal-forecast-initializations">
+<h3>Decadal forecast initializations<a class="headerlink" href="#decadal-forecast-initializations" title="Link to this heading">#</a></h3>
+<p>The CEFI decadal forecasts are initialized from a downscaled version of the SPEAR_LO historical climate simulations.  These simulations run the SPEAR_LO configuration with light restoring to observations.  This initialization techniqe allows the model forecasts to gain “memory” of real-world phenomena (like the specific timing of El Nino events and heat waves) that contribute to skillful prediction while still maintaining it’s own internally-derived dynamics.</p>
+<p>In addition to serving as an initialization dataset for decadal forecast, these decadal forecast initialization simulations can supplement the hindcast simulations.  While the input forcing is not as tightly tied to observations as the reanalysis-forced hindcasts, the simulations cover a longer period (1965–2022) and can sometimes suffice as a hindcast extension when simulation data from earlier years are needed.</p>
+</section>
+</section>
+<section id="multi-decadal-outlooks">
+<h2>Multi-decadal outlooks<a class="headerlink" href="#multi-decadal-outlooks" title="Link to this heading">#</a></h2>
+<!-- Can we go back to calling these projections? -->
+<p>Multi-decadal outlooks focus on predicting the change in the Earth system over multidecadal to century time scales.  On these time scales, the conditions at the start of the simulation are much less important than in short-term forecasts.  Instead, changes in long-term drivers, especially the concentrations of CO2 and other greenhouse gasses in the atmosphere, control the outcomes.</p>
+<p>The CEFI multi-decadal outlooks are driven by selected simulations from the 6th Coupled Model Intercomparison Project (CMIP6).</p>
+<section id="historical">
+<h3>Historical<a class="headerlink" href="#historical" title="Link to this heading">#</a></h3>
+<p>The CMIP6 historical simulations cover the period of 1850–2014, and are forced by historical emissions and radiative forcing.  Apart from these upper atmosphere forcings, the models are free running and not influenced by observations.  This means that the models in the suite should skillfully reproduce mean conditions and the frequency of events like climate oscillations (ENSO, PDO) and extremes (heat waves, storms, etc), but there is not a 1:1 correspondance with real world events.</p>
+<p>The CEFI simulations downscale the latter portion (1950–2014) of the historical runs from five parent models: GFDL-ESM4, IPSL-CM6A, UKESM1, CMCC-ESM2, and CNRM-ESM2-1.  These models include the necessary physical and biogeochemical forcing/initial variables required by the CEFI regional model configurations and sample the span of climate sensitivities within the larger suite of models.</p>
+<p>The historical simulations are used to initialize the various SSPs and to provide a baseline against which future change is measured.  They can also be used to assess bias relative to hindcasts or to observations.</p>
+</section>
+<section id="ssps">
+<h3>SSPs<a class="headerlink" href="#ssps" title="Link to this heading">#</a></h3>
+<p>The Shared Socioeconomic Pathways (SSPs) in CMIP6 reflect potential storylines for how the earth might change under different assumptions of population growth, development, and mitgation strategies.  These simulations run from 2015–2100.</p>
+<p>For each of parent model, the CEFI suite downscales four different SSPs: SSP1-2.6, SSP2-4.5, SSP3-7.0, and SSP5-8.5.</p>
+<p>More info:</p>
+<div class="docutils container" id="id5">
+<div role="list" class="citation-list">
+<div class="citation" id="id7" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">DSR+25</a><span class="fn-bracket">]</span></span>
+<p>Elizabeth J. Drenkard, Charles A. Stock, Andrew C. Ross, Yi-Cheng Teng, Theresa Cordero, Wei Cheng, Alistair Adcroft, Enrique Curchitser, Raphael Dussin, Robert Hallberg, Claudine Hauri, Katherine Hedstrom, Albert Hermann, Michael G. Jacox, Kelly A. Kearney, Rémi Pagès, Darren J. Pilcher, Mercedes Pozo Buil, Vivek Seelanki, and Niki Zadeh. A regional physical–biogeochemical ocean model for marine resource applications in the Northeast Pacific (MOM6-COBALT-NEP10k v1.0). <em>Geoscientific Model Development</em>, 18(16):5245–5290, August 2025. URL: <a class="reference external" href="https://gmd.copernicus.org/articles/18/5245/2025/">https://gmd.copernicus.org/articles/18/5245/2025/</a> (visited on 2025-09-05), <a class="reference external" href="https://doi.org/10.5194/gmd-18-5245-2025">doi:10.5194/gmd-18-5245-2025</a>.</p>
+</div>
+<div class="citation" id="id15" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">KRS+24</a><span class="fn-bracket">]</span></span>
+<p>Vimal Koul, Andrew C Ross, Charles Stock, Liping Zhang, Thomas Delworth, and Andrew Wittenberg. A predicted pause in the rapid warming of the northwest atlantic shelf in the coming decade. <em>Geophys. Res. Lett.</em>, September 2024. <a class="reference external" href="https://doi.org/10.1029/2024GL110946">doi:10.1029/2024GL110946</a>.</p>
+</div>
+<div class="citation" id="id14" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">RSK+24</a><span class="fn-bracket">]</span></span>
+<p>Andrew C Ross, Charles A Stock, Vimal Koul, Thomas L Delworth, Feiyu Lu, Andrew Wittenberg, and Michael A Alexander. Dynamically downscaled seasonal ocean forecasts for north american east coast ecosystems. <em>Ocean Sci.</em>, 20(6):1631–1656, December 2024. <a class="reference external" href="https://doi.org/10.5194/os-20-1631-2024">doi:10.5194/os-20-1631-2024</a>.</p>
+</div>
+<div class="citation" id="id13" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">RSA+23</a><span class="fn-bracket">]</span></span>
+<p>Andrew C. Ross, Charles A. Stock, Alistair Adcroft, Enrique Curchitser, Robert Hallberg, Matthew J. Harrison, Katherine Hedstrom, Niki Zadeh, Michael Alexander, Wenhao Chen, Elizabeth J. Drenkard, Hubert Du Pontavice, Raphael Dussin, Fabian Gomez, Jasmin G. John, Dujuan Kang, Diane Lavoie, Laure Resplandy, Alizée Roobaert, Vincent Saba, Sang-Ik Shin, Samantha Siedlecki, and James Simkins. A high-resolution physical–biogeochemical model for marine resource applications in the northwest Atlantic (MOM6-COBALT-NWA12 v1.0). <em>Geoscientific Model Development</em>, 16(23):6943–6985, November 2023. URL: <a class="reference external" href="https://gmd.copernicus.org/articles/16/6943/2023/">https://gmd.copernicus.org/articles/16/6943/2023/</a> (visited on 2024-06-04), <a class="reference external" href="https://doi.org/10.5194/gmd-16-6943-2023">doi:10.5194/gmd-16-6943-2023</a>.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./content/dataset_description"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="regions.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Regions</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="grids.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Grids</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hindcasts">Hindcasts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#forecasts">Forecasts</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#seasonal-forecasts">Seasonal forecasts</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#seasonal-retrospective-forecasts-reforecasts">Seasonal retrospective forecasts (reforecasts)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#seasonal-forecast-initializations-partial-year-hindcast">Seasonal forecast initializations (partial year hindcast)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#decadal-forecasts">Decadal forecasts</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#decadal-forecast-initializations">Decadal forecast initializations</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-decadal-outlooks">Multi-decadal outlooks</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#historical">Historical</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ssps">SSPs</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By NOAA CEFI data portal team
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

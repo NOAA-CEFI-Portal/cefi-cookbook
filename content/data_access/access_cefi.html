@@ -2,19 +2,19 @@
 <!DOCTYPE html>
 
 
-<html lang="en" data-content_root="../../" >
+<html lang="en" data-content_root="../../" data-theme="light">
 
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>CEFI data &#8212; CEFI Data Cookbook</title>
+    <title>Where is the CEFI Data? &#8212; CEFI Data Cookbook</title>
   
   
   
   <script data-cfasync="false">
-    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
-    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
   </script>
   
   <!-- Loaded before other Sphinx assets -->
@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
     <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -52,25 +52,23 @@
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script src="../../_static/design-tabs.js?v=36754332"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
-    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
-    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'content/data_access/access_cefi';</script>
     <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Accessing CEFI data with Python" href="access_cefi/python_get_cefi.html" />
-    <link rel="prev" title="Frequently Ask Questions" href="../model_doc/regional_mom6_faq.html" />
+    <link rel="next" title="Interactive data availability matrix" href="access_cefi/finding_the_data_you_want.html" />
+    <link rel="prev" title="Dataset folder and file structure" href="../dataset_description/file_folder_structure.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   </head>
   
   
-  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="light">
 
   
   
@@ -103,8 +101,8 @@
          class="form-control"
          name="q"
          id="search-input"
-         placeholder="Search this book..."
-         aria-label="Search this book..."
+         placeholder="Search..."
+         aria-label="Search..."
          autocomplete="off"
          autocorrect="off"
          autocapitalize="off"
@@ -153,8 +151,6 @@
   
     
     
-      
-    
     
     <img src="../../_static/CEFI_logo_nobg.png" class="logo__image only-light" alt="CEFI Data Cookbook - Home"/>
     <script>document.write(`<img src="../../_static/CEFI_logo_nobg.png" class="logo__image only-dark" alt="CEFI Data Cookbook - Home"/>`);</script>
@@ -174,66 +170,28 @@
  </script></div>
         <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
-        
-        <ul class="nav bd-sidenav bd-sidenav__home-link">
-            <li class="toctree-l1">
-                <a class="reference internal" href="../cefi_goal.html">
-                    Changing, Ecosystems, and Fisheries Initiative (CEFI)
-                </a>
-            </li>
-        </ul>
-        <p aria-level="2" class="caption" role="heading"><span class="caption-text">CEFI Data Portal's Goal</span></p>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Dataset Overview</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../intro.html">CEFI Data Portal</a></li>
-</ul>
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">How to?</span></p>
-<ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../how_to_use.html">Use the CEFI Cookbook</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../how_to_conda.html">Setup An Analyses Ready Environment</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../how_to_jupyter.html">Launch A Local JupyterLab</a></li>
-</ul>
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">Regional MOM6</span></p>
-<ul class="nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="../model_doc/what_is_regional_mom6.html">Regional MOM6 introduction</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../model_doc/model_config/model_grid.html">Regional MOM6 Grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../dataset_description/intro.html">Introduction</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../dataset_description/model_components.html">The CEFI Dataset components</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../dataset_description/regions.html">Regions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dataset_description/experiment_type.html">Experiment types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dataset_description/grids.html">Grids</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1"><a class="reference internal" href="../model_doc/regional_mom6_faq.html">Frequently Ask Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../dataset_description/file_folder_structure.html">Dataset folder and file structure</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Data Access</span></p>
 <ul class="current nav bd-sidenav">
-<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">CEFI data</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="access_cefi/python_get_cefi.html">Accessing CEFI data with Python</a></li>
-<li class="toctree-l2"><a class="reference internal" href="access_cefi/r_get_cefi.html">Accessing CEFI data with R</a></li>
-<li class="toctree-l2"><a class="reference internal" href="access_cefi/python_get_cefi_cloud.html">Accessing CEFI Cloud data with Python</a></li>
-<li class="toctree-l2"><a class="reference internal" href="access_cefi/r_get_cefi_cloud.html">Accessing CEFI Cloud data with R</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Where is the CEFI Data?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="access_cefi/finding_the_data_you_want.html">Interactive data availability matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="access_cefi/earthmover_catalog.html">Accessing datasets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="access_cefi/legacy_access_methods.html">Legacy Access Methods</a></li>
 </ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="access_erddap.html">ERDDAP Server</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="access_erddap/erddap_interface.html">ERDDAP Server Interface</a></li>
-<li class="toctree-l2"><a class="reference internal" href="access_erddap/python_interface_griddap.html">Accessing gridded data</a></li>
-<li class="toctree-l2"><a class="reference internal" href="access_erddap/python_interface_tabledap.html">Accessing table (spreadsheet) data</a></li>
-<li class="toctree-l2"><a class="reference internal" href="access_erddap/python_get_gliders.html">Batch access (ex: gliders)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="access_erddap/R_erddap.html">Accessing ERDDAP data with R</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="access_opendap.html">OPeNDAP Server</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="access_opendap/opendap_interface.html">OPeNDAP Server Interface</a></li>
-<li class="toctree-l2"><a class="reference internal" href="access_opendap/python_get_cefi.html">Accessing CEFI data with Python</a></li>
-<li class="toctree-l2"><a class="reference internal" href="access_opendap/r_get_cefi.html">Accessing CEFI data with R</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="access_cloud.html">Cloud Storage</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="access_cloud/python_get_cefi_cloud.html">Accessing CEFI Cloud data with Python</a></li>
-<li class="toctree-l2"><a class="reference internal" href="access_cloud/r_get_cefi_cloud.html">Accessing CEFI Cloud data with R</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1"><a class="reference internal" href="access_polar.html">NOAA PolarWatch</a></li>
-<li class="toctree-l1"><a class="reference internal" href="data_faq.html">Frequently Ask Questions</a></li>
-</ul>
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">Other Resources</span></p>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference external" href="https://ioos.github.io/ioos_code_lab/content/intro.html">The U.S. Integrated Ocean Observing System (IOOS) CodeLab</a></li>
+<li class="toctree-l1"><a class="reference internal" href="access_cefi/python_get_cefi.html">Accessing CEFI data with Python (Regridded)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="access_cefi/python_get_cefi_continued.html">Accessing CEFI data with Python (Native Grid)</a></li>
 </ul>
 
     </div>
@@ -275,53 +233,6 @@
         <div class="header-article-item">
 
 <div class="article-header-buttons">
-
-
-
-
-
-<div class="dropdown dropdown-source-buttons">
-  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
-    <i class="fab fa-github"></i>
-  </button>
-  <ul class="dropdown-menu">
-      
-      
-      
-      <li><a href="https://github.com/NOAA-CEFI-Portal/cefi-cookbook" target="_blank"
-   class="btn btn-sm btn-source-repository-button dropdown-item"
-   title="Source repository"
-   data-bs-placement="left" data-bs-toggle="tooltip"
->
-  
-
-<span class="btn__icon-container">
-  <i class="fab fa-github"></i>
-  </span>
-<span class="btn__text-container">Repository</span>
-</a>
-</li>
-      
-      
-      
-      
-      <li><a href="https://github.com/NOAA-CEFI-Portal/cefi-cookbook/issues/new?title=Issue%20on%20page%20%2Fcontent/data_access/access_cefi.html&body=Your%20issue%20content%20here." target="_blank"
-   class="btn btn-sm btn-source-issues-button dropdown-item"
-   title="Open an issue"
-   data-bs-placement="left" data-bs-toggle="tooltip"
->
-  
-
-<span class="btn__icon-container">
-  <i class="fas fa-lightbulb"></i>
-  </span>
-<span class="btn__text-container">Open issue</span>
-</a>
-</li>
-      
-  </ul>
-</div>
-
 
 
 
@@ -419,7 +330,7 @@ document.write(`
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>CEFI data</h1>
+    <h1>Where is the CEFI Data?</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -429,14 +340,12 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">CEFI data</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cefi-portal-data-access">CEFI portal data access</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cefi-nodd-data-access">CEFI NODD data access</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aws-s3">AWS S3</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#google-cloud-storage">Google Cloud Storage</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-noaa-cefi-earthmover-io-catalog-for-data-access">The NOAA-CEFI earthmover.io catalog for data access</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#legacy-data-access">Legacy data access</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cloud-access-via-aws-and-gcs">Cloud access via AWS and GCS</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-cefi-data-portal-thredds-catalog">The CEFI Data Portal THREDDS catalog</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#table-of-content-of-accessing-opendap-server">Table of Content of Accessing OPeNDAP Server</a></li>
 </ul>
             </nav>
         </div>
@@ -448,45 +357,35 @@ document.write(`
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="cefi-data">
-<h1>CEFI data<a class="headerlink" href="#cefi-data" title="Link to this heading">#</a></h1>
-<section id="id1">
-<h2>CEFI data<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
-<p>CEFI data is currently available through the PSL CEFI portal, supported by the PSL Thredds server. The same data are available from cloud storage on AWS S3 and Google Cloud Storage via the NOAA NODD program.</p>
+  <section class="tex2jax_ignore mathjax_ignore" id="where-is-the-cefi-data">
+<h1>Where is the CEFI Data?<a class="headerlink" href="#where-is-the-cefi-data" title="Link to this heading">#</a></h1>
+<section id="the-noaa-cefi-earthmover-io-catalog-for-data-access">
+<h2>The NOAA-CEFI <a class="reference external" href="http://earthmover.io">earthmover.io</a> catalog for data access<a class="headerlink" href="#the-noaa-cefi-earthmover-io-catalog-for-data-access" title="Link to this heading">#</a></h2>
+<!-- TODO-KK: test link to NOAA-CEFI landing page specifically one datasets are public -->
+<p>The primary access point for the CEFI data catalog is the <a class="reference external" href="https://app.earthmover.io/marketplace/providers/noaa-cefi">earthmover.io marketplace</a>.  This platform provides a fast, streamlined interface to the many different datasets in the CEFI collection.</p>
+<p>The majority of Earthmover-hosted CEFI datasets are public, and you will not need an Earthmover account to access them.  However, you may want to set up an account in order to take advantage of certain features, such as subscribing to often-used datasets.  A small subset of pre-release CEFI data will be stored in private datasets; users <em>will</em> need an Earthmover account to be granted access to these.  NOAA users can use their NOAA credentials to create an Earthmover account.</p>
+<!-- TODO-KK: What will be the process to request access to private datasets?  
+Will they be listed anywhere?  Or do you just have to know about them and request access through networking? -->
+<p>See <a class="reference internal" href="access_cefi/finding_the_data_you_want.html#sec-dataaccess-findingdata"><span class="std std-ref">the finding data section</span></a>
+to explore the data available through CEFI, and the <a class="reference internal" href="access_cefi/earthmover_catalog.html#sec-dataaacess-web-opendap"><span class="std std-ref">OPeNDAP</span></a> and <a class="reference internal" href="access_cefi/earthmover_catalog.html#sec-dataaacess-arraylake"><span class="std std-ref">ArrayLake</span></a> sections for
+guides on accessing
+the data directly from your code. There are example notebooks for accessing the <a class="reference internal" href="access_cefi/python_get_cefi.html"><span class="std std-doc">regridded</span></a> and
+<a class="reference internal" href="access_cefi/python_get_cefi_continued.html"><span class="std std-doc">native grid</span></a> data.</p>
 </section>
-<section id="cefi-portal-data-access">
-<h2>CEFI portal data access<a class="headerlink" href="#cefi-portal-data-access" title="Link to this heading">#</a></h2>
-<p>The CEFI portal currently provides three ways to <a class="reference external" href="https://psl.noaa.gov/cefi_portal/#data_access">access data</a>, including:</p>
-<ul class="simple">
-<li><p>Direct <a class="reference external" href="https://psl.noaa.gov/thredds/catalog/Projects/CEFI/regional_mom6/catalog.html">Thredds server catalog access</a></p></li>
-<li><p>A list of variables in diffenrent formats (including HTML, JSON, and XML)</p></li>
-<li><p>A data query generator that creates URLs, code snippets, download links, and data citation information
-These three methods aim to meet a wide range of data needs for the public and researchers. Users are encouraged to explore the different options and choose the method that is most familiar and easy for them to use.</p></li>
-</ul>
+<section id="legacy-data-access">
+<h2>Legacy data access<a class="headerlink" href="#legacy-data-access" title="Link to this heading">#</a></h2>
+<p>In November 2026, the NOAA/NEAP CEFI project transitioned to <a class="reference external" href="http://earthmover.io">earthmover.io</a> as the primary data access method for all users.  We strongly encourage you to use the <a class="reference external" href="http://earthmover.io">earthmover.io</a> catalog, but we maintain some legacy options as well.</p>
+<section id="cloud-access-via-aws-and-gcs">
+<h3>Cloud access via AWS and GCS<a class="headerlink" href="#cloud-access-via-aws-and-gcs" title="Link to this heading">#</a></h3>
+<p>The CEFI dataset is mirrored across two cloud platforms as part of the National Ocean Data Dissemination (NODD) program.  You can explore this data through the <a class="reference external" href="https://noaa-oar-cefi-regional-mom6-nwa-pds.s3.amazonaws.com/index.html">AWS S3 Explorer</a> interface or Google Cloud Storage <a class="reference external" href="https://console.cloud.google.com/storage/browser/noaa-oar-cefi-regional-mom6-nwa">cloud console</a> interface.</p>
+<p>We note that these cloud-hosted datasets are the same ones accessed via the Earthmover interface, and this dataset will continue to be updated and added to as the CEFI program expands.  The earthmover.io-based access services (ArrayLake and OPeNDAP) are generally faster, more streamlined, and more intuitive to use than direct S3 access and manipulation.  However, any workflows based on direct S3 access should continue to work in the future.  The cloud datasets follow the legacy folder and file name structure as decribed in <a class="reference internal" href="../dataset_description/file_folder_structure.html#sec-dataset-filefolder"><span class="std std-ref">Dataset folder and file structure</span></a>.</p>
+<!-- TODO-KK: link to Chia-Wei's old S3 example? -->
 </section>
-<section id="cefi-nodd-data-access">
-<h2>CEFI NODD data access<a class="headerlink" href="#cefi-nodd-data-access" title="Link to this heading">#</a></h2>
-<p>The cloud access methods (from the browser, from Python, and from R) will work from any computing resource, but they are particularly effective if you are using a computing resource associated with the same cloud vendor where the data are stored.</p>
-<section id="aws-s3">
-<h3>AWS S3<a class="headerlink" href="#aws-s3" title="Link to this heading">#</a></h3>
-<p>You can view the data on AWS S3 via the <a class="reference external" href="https://noaa-oar-cefi-regional-mom6-nwa-pds.s3.amazonaws.com/index.html">AWS S3 Explorer</a> interface. In the following sections we will show you how to access the data directly from you Python and R scripts by reading the Kerchunk ZARR index files that accompany the cloud data.</p>
+<section id="the-cefi-data-portal-thredds-catalog">
+<h3>The CEFI Data Portal THREDDS catalog<a class="headerlink" href="#the-cefi-data-portal-thredds-catalog" title="Link to this heading">#</a></h3>
+<p>The previous version of the CEFI Data Portal included web-based <a class="reference external" href="https://psl.noaa.gov/cefi_portal/#data_access">Data Access tools</a> alongside <a class="reference external" href="https://psl.noaa.gov/thredds/catalog/Projects/CEFI/regional_mom6/catalog.html">THREDDS Data Server (TDS) catalog access</a> to the CEFI dataset, hosted under the NOAA Physical Sciences Laboratory’s website. The TDS catalog offered data access through a variety of protocols, including https download and OPeNDAP, while the website offered tools to filter through the dataset and generate code snippets to download code.</p>
+<p>The PSL-hosted website is currently in a minimum maintenance phase and will be sunsetted in the near future.  We encourage users to migrate their existing workflows from this platform to the new <a class="reference external" href="http://earthmover.io">earthmover.io</a> option.</p>
 </section>
-<section id="google-cloud-storage">
-<h3>Google Cloud Storage<a class="headerlink" href="#google-cloud-storage" title="Link to this heading">#</a></h3>
-<p>You can view the data on Google Cloud Storage via the <a class="reference external" href="https://console.cloud.google.com/storage/browser/noaa-oar-cefi-regional-mom6-nwa">cloud console</a> interface. You must be signed into a Google account. Any account should have access. However, in the following sections we will show you how to access the data directly from you Python and R scripts by reading the Kerchunk ZARR index files that accompany the cloud data.</p>
-</section>
-</section>
-<hr class="docutils" />
-<section id="table-of-content-of-accessing-opendap-server">
-<h2>Table of Content of Accessing OPeNDAP Server<a class="headerlink" href="#table-of-content-of-accessing-opendap-server" title="Link to this heading">#</a></h2>
-<div class="toctree-wrapper compound">
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="access_cefi/python_get_cefi.html">Accessing CEFI data with Python</a></li>
-<li class="toctree-l1"><a class="reference internal" href="access_cefi/r_get_cefi.html">Accessing CEFI data with R</a></li>
-<li class="toctree-l1"><a class="reference internal" href="access_cefi/python_get_cefi_cloud.html">Accessing CEFI Cloud data with Python</a></li>
-<li class="toctree-l1"><a class="reference internal" href="access_cefi/r_get_cefi_cloud.html">Accessing CEFI Cloud data with R</a></li>
-</ul>
-</div>
 </section>
 </section>
 
@@ -521,20 +420,20 @@ These three methods aim to meet a wide range of data needs for the public and re
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="../model_doc/regional_mom6_faq.html"
+       href="../dataset_description/file_folder_structure.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Frequently Ask Questions</p>
+        <p class="prev-next-title">Dataset folder and file structure</p>
       </div>
     </a>
     <a class="right-next"
-       href="access_cefi/python_get_cefi.html"
+       href="access_cefi/finding_the_data_you_want.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Accessing CEFI data with Python</p>
+        <p class="prev-next-title">Interactive data availability matrix</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -554,14 +453,12 @@ These three methods aim to meet a wide range of data needs for the public and re
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">CEFI data</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cefi-portal-data-access">CEFI portal data access</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cefi-nodd-data-access">CEFI NODD data access</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aws-s3">AWS S3</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#google-cloud-storage">Google Cloud Storage</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-noaa-cefi-earthmover-io-catalog-for-data-access">The NOAA-CEFI earthmover.io catalog for data access</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#legacy-data-access">Legacy data access</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cloud-access-via-aws-and-gcs">Cloud access via AWS and GCS</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-cefi-data-portal-thredds-catalog">The CEFI Data Portal THREDDS catalog</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#table-of-content-of-accessing-opendap-server">Table of Content of Accessing OPeNDAP Server</a></li>
 </ul>
   </nav></div>
 
@@ -592,9 +489,6 @@ By NOAA CEFI data portal team
   
   <div class="footer-item">
     
-<div class="extra_footer">
-  <a href="mailto:chia-wei.hsu@noaa.gov">Contact Us</a> <br>
-</div>
   </div>
   
 </div>

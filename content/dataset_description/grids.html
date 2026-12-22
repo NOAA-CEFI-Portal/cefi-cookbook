@@ -1,0 +1,655 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Grids &#8212; CEFI Data Cookbook</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'content/dataset_description/grids';</script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Dataset folder and file structure" href="file_folder_structure.html" />
+    <link rel="prev" title="Experiment types" href="experiment_type.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="light">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../cefi_goal.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../../_static/CEFI_logo_nobg.png" class="logo__image only-light" alt="CEFI Data Cookbook - Home"/>
+    <script>document.write(`<img src="../../_static/CEFI_logo_nobg.png" class="logo__image only-dark" alt="CEFI Data Cookbook - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Dataset Overview</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="intro.html">Introduction</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="model_components.html">The CEFI Dataset components</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="regions.html">Regions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="experiment_type.html">Experiment types</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Grids</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="file_folder_structure.html">Dataset folder and file structure</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Data Access</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../data_access/access_cefi.html">Where is the CEFI Data?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data_access/access_cefi/finding_the_data_you_want.html">Interactive data availability matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data_access/access_cefi/earthmover_catalog.html">Accessing datasets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data_access/access_cefi/legacy_access_methods.html">Legacy Access Methods</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../data_access/access_cefi/python_get_cefi.html">Accessing CEFI data with Python (Regridded)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data_access/access_cefi/python_get_cefi_continued.html">Accessing CEFI data with Python (Native Grid)</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/content/dataset_description/grids.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Grids</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-native-raw-horizontal-grid">The native (raw) horizontal grid</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-arakawa-c-grid">The Arakawa C grid</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#geographical-coordinates-for-the-native-grid">Geographical coordinates for the native grid</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#indexing-the-native-horizontal-grid">Indexing the native horizontal grid</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-regridded-regrid-horizontal-grid">The regridded (regrid) horizontal grid</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-vertical-grid">The vertical grid</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#internal-scheme-z">Internal scheme (z*)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#output-diagnostic-grid-vertical-remapping">Output diagnostic grid: Vertical remapping</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#temporal-grids">Temporal grids</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#daily">Daily</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#monthly">Monthly</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#yearly">Yearly</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#static">Static</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="grids">
+<span id="sec-dataset-grids"></span><h1>Grids<a class="headerlink" href="#grids" title="Link to this heading">#</a></h1>
+<p>CEFI output data is currently available on two types of horizontal spatial grids: the native grid (also referred to as raw in legacy datasets) and the regridded grid, and a few different temporal grids.</p>
+<section id="the-native-raw-horizontal-grid">
+<h2>The native (raw) horizontal grid<a class="headerlink" href="#the-native-raw-horizontal-grid" title="Link to this heading">#</a></h2>
+<section id="the-arakawa-c-grid">
+<h3>The Arakawa C grid<a class="headerlink" href="#the-arakawa-c-grid" title="Link to this heading">#</a></h3>
+<p>MOM6 uses an Arakawa C grid, which co-locates different types of model variables in different parts of the model grid cells, as follows:</p>
+<figure class="align-default" id="fig-arakawagrid">
+<img alt="../../_images/fig-arakawagrid-output-1.png" src="../../_images/fig-arakawagrid-output-1.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 2 </span><span class="caption-text">Schematic of the Arakawa C grid, showing positioning of tracer (h- or T-), corner (C- or q-), u-, and v-points, as well as indices for arrays within the model source code (i,j) and dimensions in files (iq,jq,ih,jh).</span><a class="headerlink" href="#fig-arakawagrid" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Within each grid cell, there are few primary locations where data will be located:</p>
+<ul class="simple">
+<li><p><strong>h-points</strong> (also sometimes known as T-points): These are located in the center-ish of each grid cell, and are where most of the tracer variables — like temperature, salinity, and all the biogeochemical variables — are located.</p></li>
+<li><p><strong>u-points</strong> and <strong>v-points</strong>: These are located in the middle-ish of the grid cell edges, and are where variables related to velocities are found.  They are staggered such that things pertaining to the x-direction (u-points) are offset from those pertaining to the y-direction (v-points).^[This staggering of variables is employed to retain non-divergence of the flow at all times, and it allows for more accurate representation and computation of physical quantities in numerical models.]</p></li>
+<li><p><strong>q-points</strong>: These are the grid cell corners, and are where variables related to vorticities are found.  q-point coordinates are also useful when plotting h-point data, since the adjacent q-points define the bounds of the grid cell in which tracer data is located.</p></li>
+</ul>
+<p>All points are indexed with an (i,j) scheme, where i increases in the x direction (east-ish for most domains) and j increases in the y direction (north-ish for most domains).</p>
+</section>
+<section id="geographical-coordinates-for-the-native-grid">
+<span id="sec-dataset-geocoord"></span><h3>Geographical coordinates for the native grid<a class="headerlink" href="#geographical-coordinates-for-the-native-grid" title="Link to this heading">#</a></h3>
+<p>While the diagram above shows a grid cell as a neat square, most MOM6 grids (including all the CEFI ones) are neither orthogonal nor east/north-aligned.  This means that the x- and y- (i.e., i- and j-) axes do not align neatly with longitude and latitude axes.</p>
+<p>The geographical coordinates for all points can be found in the following variables:</p>
+<ul class="simple">
+<li><p>h-points: <code class="docutils literal notranslate"><span class="pre">geolat</span></code>, <code class="docutils literal notranslate"><span class="pre">geolon</span></code></p></li>
+<li><p>q-points: <code class="docutils literal notranslate"><span class="pre">geolat_c</span></code>, <code class="docutils literal notranslate"><span class="pre">geolon_c</span></code></p></li>
+<li><p>u-points: <code class="docutils literal notranslate"><span class="pre">geolat_u</span></code>, <code class="docutils literal notranslate"><span class="pre">geolon_u</span></code></p></li>
+<li><p>v-points: <code class="docutils literal notranslate"><span class="pre">geolat_v</span></code>, <code class="docutils literal notranslate"><span class="pre">geolon_v</span></code></p></li>
+</ul>
+<p>The appropriate coordinate variables are replicated throughout the CEFI datasets for easy access.</p>
+</section>
+<section id="indexing-the-native-horizontal-grid">
+<h3>Indexing the native horizontal grid<a class="headerlink" href="#indexing-the-native-horizontal-grid" title="Link to this heading">#</a></h3>
+<p>Each native-grid variable file includes a set of coordinate/dimension variables that describe the along-axis dimensions of the grid that the variable lies on.  Depending on the archiving options used for a given simulation, and whether the variable derives from the ocean or ice module, you will find one of the following sets of dimensions with associated coordinate variables:</p>
+<ul class="simple">
+<li><p><strong>ih, jh, iq, jq</strong>:  integer-like indices that represent where each point is in grid-cell space, with i along the x axis and j along the y axis.  The q-points count in whole numbers (0, 1, 2, …, N), while the h-points are staggered halfway (0.5, 1.5, 2.5, …, N-0.5).  Variable placement is as follows: h(ih,jh), q(iq,jq), u(iq,jh), or v(ih,jq).</p></li>
+<li><p><strong>xh, yh, xq, yq</strong>: “nominal longitude/latitude” values.  These reflect the location of the grid’s first row and column in geographical space.  But despite the label, these are <em>not</em> the true geographical coordinates of the points.  Depending on the characteristics of a grid, plotting values using these coordinates may look almost correct (NWA) or very distorted (NEP, Arctic) in terms of geographic location.  Variable placement is as follows: h(xh,yh), q(xq,yq), u(xq,yh), or v(xh,yq).</p></li>
+<li><p><strong>xT, yT, xTe, yTe, xB, yB</strong>: identical to the above “nominal longitude/latitude” values, but for variables that derive from the ice model rather than the ocean model.  Variable placement is as follows: h(xT,yT), q(xTe,yTe), u(xB,yT), or v(xT,yB).</p></li>
+</ul>
+<p>Below, you can see the results of visualizing the northeast Pacific (NEP) grid using these various dimensions and/or coordinates.</p>
+<figure class="align-default" id="fig-dimensioncoord">
+<img alt="../../_images/fig-dimensioncoord-output-1.png" src="../../_images/fig-dimensioncoord-output-1.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 3 </span><span class="caption-text">The NEP land mask (black = land, gray = water, white = land-only processor mask) plotted using cartesian i/j space, cartesian nominal lat/lon, and geographic coordinates using an equidistant conic projection.</span><a class="headerlink" href="#fig-dimensioncoord" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="the-regridded-regrid-horizontal-grid">
+<h2>The regridded (regrid) horizontal grid<a class="headerlink" href="#the-regridded-regrid-horizontal-grid" title="Link to this heading">#</a></h2>
+<p>The regridded data has been interpolated to a regular, east/north-oriented grid, with vector coordinate data (<code class="docutils literal notranslate"><span class="pre">lat</span></code>, <code class="docutils literal notranslate"><span class="pre">lon</span></code>, and <code class="docutils literal notranslate"><span class="pre">time</span></code>) included within the individual data files for easy access.  This makes the files easy to work with and compatible with most netCDF-reading software using out-of-the-box settings, and reduces the need for users to be familiar with the complexities of the native grid.</p>
+<p>There are some tradeoffs when opting for this horizontal grid, though.  First, for data size considerations, the choice was made to maintain the approximate grid size when moving from the native grid to the regridded one.  For nearly rectilinear grids (e.g. the northwest Atlantic NWA12), this preserves a similar spatial resolution to the native grid.  But for the diagonally-oriented northeast Pacific (NEP10k), the regridding loses significant resolution in the southern portion of the domain and increases the sparsity of the dataset.</p>
+<figure class="align-default" id="fig-rawregrid1">
+<img alt="../../_images/fig-rawregrid-output-1.png" src="../../_images/fig-rawregrid-output-1.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 4 </span><span class="caption-text">Native grid scale resolution (square root of grid cell area) for the NWA12 and NEP10k regions.</span><a class="headerlink" href="#fig-rawregrid1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="fig-rawregrid2">
+<img alt="../../_images/fig-rawregrid-output-2.png" src="../../_images/fig-rawregrid-output-2.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 5 </span><span class="caption-text">Regridded grid scale resolution (square root of grid cell area) for the NWA12 and NEP10k regions.</span><a class="headerlink" href="#fig-rawregrid2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Even without loss of resolution, the interpolation process leads to small changes in values relative to the “true” values in the model that may be important if your use case relies on precise conservation of mass, momentum, etc.</p>
+<p>Due to the additional storage space and processing time required to produce them, the regridded data option may not be available for all simulations and/or variables.</p>
+</section>
+<section id="the-vertical-grid">
+<h2>The vertical grid<a class="headerlink" href="#the-vertical-grid" title="Link to this heading">#</a></h2>
+<section id="internal-scheme-z">
+<h3>Internal scheme (z*)<a class="headerlink" href="#internal-scheme-z" title="Link to this heading">#</a></h3>
+<p>Internally, the MOM6 model uses a vertical remapping scheme, known as the Arbitrary Lagrangian Eulerian (ALE) algorithm, that allows MOM6 simulations to be configured with one of many different vertical coordinate schemes, including geopotential (z or z*), isopycnal, terrain-following, and hybrid schemes.</p>
+<p>Currently, the CEFI regional model configurations use a z* vertical coordinate.  This means the vertical levels are at fixed depths, except the layer interfaces move a little in response to changes in sea surface height.</p>
+<p>Depth is measured relative to sea level, positive up and negative down, so most ocean depth coordinate values will be negative.</p>
+</section>
+<section id="output-diagnostic-grid-vertical-remapping">
+<h3>Output diagnostic grid: Vertical remapping<a class="headerlink" href="#output-diagnostic-grid-vertical-remapping" title="Link to this heading">#</a></h3>
+<p>While the vertical layers are time-varying internally to the model, the output diagnostics found in the CEFI portal have all been vertically remapped to constant depth levels, with layer thicknesses ranging from 5 to 250 m as follows:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>Upper depth (m)</p></th>
+<th class="head text-right"><p>Lower depth (m)</p></th>
+<th class="head text-right"><p>Resolution (m)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p>0</p></td>
+<td class="text-right"><p>50</p></td>
+<td class="text-right"><p>5</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>50</p></td>
+<td class="text-right"><p>150</p></td>
+<td class="text-right"><p>10</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>150</p></td>
+<td class="text-right"><p>300</p></td>
+<td class="text-right"><p>25</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>300</p></td>
+<td class="text-right"><p>500</p></td>
+<td class="text-right"><p>50</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>500</p></td>
+<td class="text-right"><p>1500</p></td>
+<td class="text-right"><p>100</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>1500</p></td>
+<td class="text-right"><p>6500</p></td>
+<td class="text-right"><p>250</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The remapping process is conservative, meaning that these values can be used to calculate mass and momentum budgets without needing access to the native vertical grid.</p>
+<p>Depth layer interface depth (<code class="docutils literal notranslate"><span class="pre">z_i</span></code>) and mid-layer depth (<code class="docutils literal notranslate"><span class="pre">z_l</span></code>) variables can be found in each of the 3D variable files.  This vertical grid is identical between the two horizontal grid options (native and regridded).</p>
+</section>
+</section>
+<section id="temporal-grids">
+<h2>Temporal grids<a class="headerlink" href="#temporal-grids" title="Link to this heading">#</a></h2>
+<p>Internally, the MOM6 uses a few different time steps for different processes, each on the order of seconds to minutes. But output is typically archived over longer intervals for dataset size considerations.</p>
+<p>In the CEFI dataset, the following temporal archiving options are available:</p>
+<section id="daily">
+<h3>Daily<a class="headerlink" href="#daily" title="Link to this heading">#</a></h3>
+<p>Due to space considerations, this option is usually limited to the most commonly-used spatially-two-dimensional variables, such as surface- or bottom-layer or depth-integrated variants.</p>
+</section>
+<section id="monthly">
+<h3>Monthly<a class="headerlink" href="#monthly" title="Link to this heading">#</a></h3>
+<p>The majority of output diagnostics, including both spatially two-dimensional and three-dimensional diagnostics, are archived at monthly resolution.</p>
+</section>
+<section id="yearly">
+<h3>Yearly<a class="headerlink" href="#yearly" title="Link to this heading">#</a></h3>
+<p>Annual values are available for a small number of variables in some simulations.</p>
+</section>
+<section id="static">
+<h3>Static<a class="headerlink" href="#static" title="Link to this heading">#</a></h3>
+<p>Each domain also includes static variables, which refer to non-time-varying diagnostics.  The static collections include the following variables:</p>
+<ul class="simple">
+<li><p><strong>geolat/geolon variations</strong>: Geographic coordinates (lat/lon) for the h-, q-, u-, and v-grids.</p></li>
+<li><p><strong>areacello variations</strong>: derived from “area [of] cell o[cean]”, these hold the areas of the grid cells</p></li>
+<li><p><strong>deptho</strong>: depth of each ocean grid cell</p></li>
+<li><p><strong>Coriolis</strong>: Coriolis parameter at each corner point</p></li>
+<li><p><strong>wet variations</strong>: wet/dry mask indicating which grid cells are ocean (1) and which are land (0)</p></li>
+<li><p><strong>dx/dy variations</strong>: geometry variables defining various distances across and between grid cells.  These are handy shortcuts when you need to calculate areas, derivatives, etc (<a class="reference internal" href="#fig-arakawagrid"><span class="std std-numref">Fig. 2</span></a>).</p></li>
+<li><p><strong>COSROT,SINROT</strong>: found in the ice static collection, these are rotation values to transform directional values from along-grid orientation to geographic east/north orientation.</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./content/dataset_description"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="experiment_type.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Experiment types</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="file_folder_structure.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Dataset folder and file structure</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-native-raw-horizontal-grid">The native (raw) horizontal grid</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-arakawa-c-grid">The Arakawa C grid</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#geographical-coordinates-for-the-native-grid">Geographical coordinates for the native grid</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#indexing-the-native-horizontal-grid">Indexing the native horizontal grid</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-regridded-regrid-horizontal-grid">The regridded (regrid) horizontal grid</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-vertical-grid">The vertical grid</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#internal-scheme-z">Internal scheme (z*)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#output-diagnostic-grid-vertical-remapping">Output diagnostic grid: Vertical remapping</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#temporal-grids">Temporal grids</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#daily">Daily</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#monthly">Monthly</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#yearly">Yearly</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#static">Static</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By NOAA CEFI data portal team
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
