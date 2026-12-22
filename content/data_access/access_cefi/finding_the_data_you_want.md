@@ -10,7 +10,7 @@ for me, just leads to the https://data.pmel.noaa.gov/viz/ landing page...
 but if I copy and paste the link into a new tab, it's fine.  Is this just
 a me problem?  A non-PMEL-user problem?  Something else? -->
 
-Beginning at the top of the colored columns in the [interactive availability matrix](https://viz.pmel.noaa.gov/cefi) you can see all of the regions available in the catalog (nep = Northeast Pacific, nwa = Northwest Atlantic, hic = Hawaiian Islands). Below that are the experiments available for each region, and below that are the time frequencies available for each experiment, and finally whether they are available in the original native and/or as a rectilinear regrid.
+Beginning at the top of the colored columns in the [interactive availability matrix](https://viz.pmel.noaa.gov/cefi) you can see all of the regional models available in the catalog (nep10k = Northeast Pacific, nwa12 = Northwest Atlantic, hic6k = Hawaiian Islands). Below that are the experiments available for each region, and below that are the time frequencies available for each experiment, and finally whether they are available in the original native and/or as a rectilinear regrid.
 
 [ ![Searching for Data Availability in the NWA region](../../../images/data_availability_opening_page.png)](https://viz.pmel.noaa.gov/cefi)
 
