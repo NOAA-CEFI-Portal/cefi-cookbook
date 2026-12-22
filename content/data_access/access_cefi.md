@@ -12,7 +12,12 @@ The majority of Earthmover-hosted CEFI datasets are public, and you will not nee
 <!-- TODO-KK: What will be the process to request access to private datasets?  
 Will they be listed anywhere?  Or do you just have to know about them and request access through networking? -->
 
-See {ref}`sec:dataaccess:findingdata` to explore the data available through CEFI, and (sec:dataaccess:getdata) for guides on accessing it.
+See {ref}`the finding data section <sec:dataaccess:findingdata>`
+to explore the data available through CEFI, and the {ref}`OPeNDAP <sec:dataaacess:web-opendap>` and {ref}`ArrayLake <sec:dataaacess:arraylake>` sections for 
+guides on accessing 
+the data directly from your code. There are example notebooks for accessing the [regridded](access_cefi/python_get_cefi.ipynb) and 
+[native grid](access_cefi/python_get_cefi_continued.ipynb) data.
+
 
 ## Legacy data access
 
@@ -22,7 +27,7 @@ In November 2026, the NOAA/NEAP CEFI project transitioned to earthmover.io as th
 
 The CEFI dataset is mirrored across two cloud platforms as part of the National Ocean Data Dissemination (NODD) program.  You can explore this data through the [AWS S3 Explorer](https://noaa-oar-cefi-regional-mom6-nwa-pds.s3.amazonaws.com/index.html) interface or Google Cloud Storage [cloud console](https://console.cloud.google.com/storage/browser/noaa-oar-cefi-regional-mom6-nwa) interface.
 
-We note that these cloud-hosted datasets are the same ones accessed via the Earthmover interface, and this dataset will continue to be updated and added to as the CEFI program expands.  The earthmover.io-based access services (ArrayLake and OPeNDAP) are generally faster, more streamlined, and more intuitive to use than direct S3 access and manipulation.  However, any workflows based on direct S3 access should continue to work in the future.  The cloud datasets follow the legacy folder and file name structure as decribed in (sec:dataset:filefolder).
+We note that these cloud-hosted datasets are the same ones accessed via the Earthmover interface, and this dataset will continue to be updated and added to as the CEFI program expands.  The earthmover.io-based access services (ArrayLake and OPeNDAP) are generally faster, more streamlined, and more intuitive to use than direct S3 access and manipulation.  However, any workflows based on direct S3 access should continue to work in the future.  The cloud datasets follow the legacy folder and file name structure as decribed in {ref}`sec:dataset:filefolder`.
 
 <!-- TODO-KK: link to Chia-Wei's old S3 example? -->
 
