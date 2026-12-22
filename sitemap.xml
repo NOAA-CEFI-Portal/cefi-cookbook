@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="http://pre.render/sitemap_style.xsl" ?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>http://pre.render</loc>
+  </url>
+  <url>
+    <loc>http://pre.render/intro</loc>
+  </url>
+  <url>
+    <loc>http://pre.render/model-components</loc>
+  </url>
+  <url>
+    <loc>http://pre.render/regions</loc>
+  </url>
+  <url>
+    <loc>http://pre.render/experiment-type</loc>
+  </url>
+  <url>
+    <loc>http://pre.render/grids</loc>
+  </url>
+  <url>
+    <loc>http://pre.render/file-folder-structure</loc>
+  </url>
+  <url>
+    <loc>http://pre.render/access-cefi</loc>
+  </url>
+  <url>
+    <loc>http://pre.render/finding-the-data-you-want</loc>
+  </url>
+  <url>
+    <loc>http://pre.render/earthmover-catalog</loc>
+  </url>
+  <url>
+    <loc>http://pre.render/legacy-access-methods</loc>
+  </url>
+  <url>
+    <loc>http://pre.render/python-get-cefi</loc>
+  </url>
+  <url>
+    <loc>http://pre.render/python-get-cefi-continued</loc>
+  </url>
+</urlset>
