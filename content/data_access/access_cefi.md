@@ -3,14 +3,14 @@ Where is the CEFI Data?
 
 ## The NOAA-CEFI `earthmover.io` catalog for data access
 
-<!-- TODO-KK: test link to NOAA-CEFI landing page specifically one datasets are public -->
+%TODO-KK: test link to NOAA-CEFI landing page specifically one datasets are public -->
 
 The primary access point for the CEFI data catalog is the [earthmover.io marketplace](https://app.earthmover.io/marketplace/providers/noaa-cefi).  This platform provides a fast, streamlined interface to the many different datasets in the CEFI collection.
 
 The majority of Earthmover-hosted CEFI datasets are public, and you will not need an Earthmover account to access them.  However, you may want to set up an account in order to take advantage of certain features, such as subscribing to often-used datasets.  A small subset of pre-release CEFI data will be stored in private datasets; users *will* need an Earthmover account to be granted access to these.  NOAA users can use their NOAA credentials to create an Earthmover account.
 
-<!-- TODO-KK: What will be the process to request access to private datasets?  
-Will they be listed anywhere?  Or do you just have to know about them and request access through networking? -->
+%TODO-KK: What will be the process to request access to private datasets?  
+%Will they be listed anywhere?  Or do you just have to know about them and request access through networking? -->
 
 See {ref}`the finding data section <sec:dataaccess:findingdata>`
 to explore the data available through CEFI, and the {ref}`OPeNDAP <sec:dataaacess:web-opendap>` and {ref}`ArrayLake <sec:dataaacess:arraylake>` sections for 
@@ -30,7 +30,7 @@ The CEFI dataset is mirrored across two cloud platforms as part of the National 
 
 We note that these cloud-hosted datasets are the same ones accessed via the Earthmover interface, and this dataset will continue to be updated and added to as the CEFI program expands.  The earthmover.io-based access services (ArrayLake and OPeNDAP) are generally faster, more streamlined, and more intuitive to use than direct S3 access and manipulation.  However, any workflows based on direct S3 access should continue to work in the future.  The cloud datasets follow the legacy folder and file name structure as decribed in {ref}`sec:dataset:filefolder`.
 
-<!-- TODO-KK: link to Chia-Wei's old S3 example? -->
+%TODO-KK: link to Chia-Wei's old S3 example? -->
 
 ### The CEFI Data Portal THREDDS catalog
 
