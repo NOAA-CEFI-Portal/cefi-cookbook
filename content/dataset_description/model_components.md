@@ -22,5 +22,5 @@ Some efforts have been made to standardize the output diagnostics across CEFI si
 
 **Release: When was it updated?**
 
-<!-- TODO-KK: come back to this once I've sorted out the releases -->
+%TODO-KK: come back to this once I've sorted out the releases
 

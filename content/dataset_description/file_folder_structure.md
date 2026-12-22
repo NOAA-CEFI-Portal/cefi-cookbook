@@ -13,7 +13,7 @@ Within each dataset, data variables are grouped into two levels based on the spa
 
 `<spatial_grid/output_frequency>`
 
-<!-- TODO-KK: How will we handle releases?  Tags?  Branches? -->
+%TODO-KK: How will we handle releases?  Tags?  Branches? -->
 
 ### Legacy structure
 
@@ -37,7 +37,7 @@ Multi-decadal outlooks:
 
 `<variable_name>.<region>.<subdomain>.<experiment_type>.<output_frequency>.<grid_type>.<release>.<scenario>.YYYY-YYYY`
 
-<!-- TODO-KK: this projection naming scheme doesn't include parent model... update? -->
+%TODO-KK: this projection naming scheme doesn't include parent model... update? -->
 
 ### Component options
 
@@ -161,11 +161,11 @@ Releases follow a calendar versioning scheme, with the format `rYYYYMMDD`, where
 The release naming scheme is currently being revisited.
 ```
 
-<!-- TODO-KK: describe release naming -->
+%TODO-KK: describe release naming -->
 
 #### Forecast ensemble indicator
 
-<!-- TODO-KK: what does the enss portion of the file name indicate?-->
+%TODO-KK: what does the enss portion of the file name indicate?-->
 
 #### Run span or initialization date
 
