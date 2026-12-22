@@ -1,5 +1,5 @@
 (sec:dataccess:legacy)=
-## Legacy Access Methods
+# Legacy Access Methods
 
 ### CEFI portal data access
 The CEFI portal currently provides three ways to [access data](https://psl.noaa.gov/cefi_portal/#data_access), including:

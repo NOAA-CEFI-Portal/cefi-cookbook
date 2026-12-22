@@ -1,7 +1,7 @@
 Where is the CEFI Data?
 ===
 
-## The NOAA-CEFI earthmover.io catalog for data access
+## The NOAA-CEFI `earthmover.io` catalog for data access
 
 <!-- TODO-KK: test link to NOAA-CEFI landing page specifically one datasets are public -->
 
@@ -21,7 +21,8 @@ the data directly from your code. There are example notebooks for accessing the 
 
 ## Legacy data access
 
-In November 2026, the NOAA/NEAP CEFI project transitioned to earthmover.io as the primary data access method for all users.  We strongly encourage you to use the earthmover.io catalog, but we maintain some legacy options as well.
+In November 2026, the NOAA/NEAP CEFI project transitioned to `earthmover.io` as the primary data access method for all users.  We strongly encourage you to use the 
+`earthmover.io` catalog, but we maintain some legacy options as well.
 
 ### Cloud access via AWS and GCS
 

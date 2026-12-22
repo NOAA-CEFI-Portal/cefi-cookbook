@@ -3,7 +3,6 @@
 
 format: jb-book
 root: content/cefi_goal.md
-title: NOAA CEFI Data Cookbook
 defaults:  # The defaults key will be applied to all chapters and sub-sections
   titlesonly: True
 parts:

@@ -1,5 +1,5 @@
 (sec:dataset:intro)=
-## Introduction
+# Introduction
 
 The CEFI dataset is a collection of regional MOM6 ocean simulation output that spans a variety of regional domains, experiment types, focus areas, and spatiotemporal scales.  In this Dataset Overview section, we provide some high-level context for the dataset to help users better explore, sift through, and understand the data available.  We hope this will serve as a quick introduction for users new to working with this type of ocean model output, and also as a place to highlight and aggregate key information about each dataset.
 
