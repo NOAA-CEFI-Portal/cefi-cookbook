@@ -1,5 +1,5 @@
 (sec:dataset:filefolder)=
-## Dataset folder and file structure
+# Dataset folder and file structure
 
 All CEFI datasets are organized around the components described in the previous sections.  Depending on whether you're accessing it through Earthmover or the legacy sites, the exact details vary a bit.
 

@@ -1,5 +1,5 @@
 (sec:dataset:regions)=
-## Regions
+# Regions
 
 The CEFI project includes regional MOM6 configurations for five different domains:
 

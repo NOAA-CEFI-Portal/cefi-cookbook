@@ -1,0 +1,15 @@
+# See docs at: https://mystmd.org/guide/frontmatter
+version: 1
+project:
+  id: 9ead6a3a-10de-4e4b-9294-111f0ef3785b
+  # title:
+  # description:
+  # keywords: []
+  # authors: []
+  github: https://github.com/NOAA-CEFI-Portal/cefi-cookbook
+  # To autogenerate a Table of Contents, run "jupyter book init --write-toc"
+site:
+  template: book-theme
+  # options:
+  #   favicon: favicon.ico
+  #   logo: site_logo.png

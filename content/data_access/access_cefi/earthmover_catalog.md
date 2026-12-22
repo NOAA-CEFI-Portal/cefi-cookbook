@@ -1,4 +1,4 @@
-## Accessing datasets
+# Accessing datasets
 
 The Earthmover interface offers a few different options to read and manipulate the CEFI data.  Here, we review the options that will likely apply to most CEFI end users.
 

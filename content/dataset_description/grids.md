@@ -1,5 +1,5 @@
 (sec:dataset:grids)=
-## Grids
+# Grids
 
 CEFI output data is currently available on two types of horizontal spatial grids: the native grid (also referred to as raw in legacy datasets) and the regridded grid, and a few different temporal grids.
 

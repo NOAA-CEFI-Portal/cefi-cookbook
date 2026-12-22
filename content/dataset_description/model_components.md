@@ -1,4 +1,4 @@
-### The CEFI Dataset components
+# The CEFI Dataset components
 
 The CEFI dataset is organized around a few different components.  
 
