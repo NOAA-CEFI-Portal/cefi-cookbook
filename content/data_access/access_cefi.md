@@ -1,27 +1,33 @@
-CEFI data
+Where is the CEFI Data?
 ===
 
-## CEFI data 
-CEFI data is currently available through the PSL CEFI portal, supported by the PSL Thredds server. The same data are available from cloud storage on AWS S3 and Google Cloud Storage via the NOAA NODD program.
+## The NOAA-CEFI earthmover.io catalog for data access
 
-## CEFI portal data access
-The CEFI portal currently provides three ways to [access data](https://psl.noaa.gov/cefi_portal/#data_access), including:
-- Direct [Thredds server catalog access](https://psl.noaa.gov/thredds/catalog/Projects/CEFI/regional_mom6/catalog.html)
-- A list of variables in diffenrent formats (including HTML, JSON, and XML) 
-- A data query generator that creates URLs, code snippets, download links, and data citation information
-These three methods aim to meet a wide range of data needs for the public and researchers. Users are encouraged to explore the different options and choose the method that is most familiar and easy for them to use. 
+<!-- TODO-KK: test link to NOAA-CEFI landing page specifically one datasets are public -->
 
-## CEFI NODD data access
-The cloud access methods (from the browser, from Python, and from R) will work from any computing resource, but they are particularly effective if you are using a computing resource associated with the same cloud vendor where the data are stored.
-### AWS S3
-You can view the data on AWS S3 via the [AWS S3 Explorer](https://noaa-oar-cefi-regional-mom6-nwa-pds.s3.amazonaws.com/index.html) interface. In the following sections we will show you how to access the data directly from you Python and R scripts by reading the Kerchunk ZARR index files that accompany the cloud data.
+The primary access point for the CEFI data catalog is the [earthmover.io marketplace](https://app.earthmover.io/marketplace/providers/noaa-cefi).  This platform provides a fast, streamlined interface to the many different datasets in the CEFI collection.
 
-### Google Cloud Storage
-You can view the data on Google Cloud Storage via the [cloud console]( https://console.cloud.google.com/storage/browser/noaa-oar-cefi-regional-mom6-nwa) interface. You must be signed into a Google account. Any account should have access. However, in the following sections we will show you how to access the data directly from you Python and R scripts by reading the Kerchunk ZARR index files that accompany the cloud data.
+The majority of Earthmover-hosted CEFI datasets are public, and you will not need an Earthmover account to access them.  However, you may want to set up an account in order to take advantage of certain features, such as subscribing to often-used datasets.  A small subset of pre-release CEFI data will be stored in private datasets; users *will* need an Earthmover account to be granted access to these.  NOAA users can use their NOAA credentials to create an Earthmover account.
 
+<!-- TODO-KK: What will be the process to request access to private datasets?  
+Will they be listed anywhere?  Or do you just have to know about them and request access through networking? -->
 
----
+See {ref}`sec:dataaccess:findingdata` to explore the data available through CEFI, and (sec:dataaccess:getdata) for guides on accessing it.
 
-##  Table of Content of Accessing OPeNDAP Server
-```{tableofcontents}
-```
+## Legacy data access
+
+In November 2026, the NOAA/NEAP CEFI project transitioned to earthmover.io as the primary data access method for all users.  We strongly encourage you to use the earthmover.io catalog, but we maintain some legacy options as well.
+
+### Cloud access via AWS and GCS
+
+The CEFI dataset is mirrored across two cloud platforms as part of the National Ocean Data Dissemination (NODD) program.  You can explore this data through the [AWS S3 Explorer](https://noaa-oar-cefi-regional-mom6-nwa-pds.s3.amazonaws.com/index.html) interface or Google Cloud Storage [cloud console](https://console.cloud.google.com/storage/browser/noaa-oar-cefi-regional-mom6-nwa) interface.
+
+We note that these cloud-hosted datasets are the same ones accessed via the Earthmover interface, and this dataset will continue to be updated and added to as the CEFI program expands.  The earthmover.io-based access services (ArrayLake and OPeNDAP) are generally faster, more streamlined, and more intuitive to use than direct S3 access and manipulation.  However, any workflows based on direct S3 access should continue to work in the future.  The cloud datasets follow the legacy folder and file name structure as decribed in (sec:dataset:filefolder).
+
+<!-- TODO-KK: link to Chia-Wei's old S3 example? -->
+
+### The CEFI Data Portal THREDDS catalog
+
+The previous version of the CEFI Data Portal included web-based [Data Access tools](https://psl.noaa.gov/cefi_portal/#data_access) alongside [THREDDS Data Server (TDS) catalog access](https://psl.noaa.gov/thredds/catalog/Projects/CEFI/regional_mom6/catalog.html) to the CEFI dataset, hosted under the NOAA Physical Sciences Laboratory's website. The TDS catalog offered data access through a variety of protocols, including https download and OPeNDAP, while the website offered tools to filter through the dataset and generate code snippets to download code.
+
+The PSL-hosted website is currently in a minimum maintenance phase and will be sunsetted in the near future.  We encourage users to migrate their existing workflows from this platform to the new earthmover.io option.

@@ -7,53 +7,73 @@ title: NOAA CEFI Data Cookbook
 defaults:  # The defaults key will be applied to all chapters and sub-sections
   titlesonly: True
 parts:
-  - caption: CEFI Data Portal's Goal
+  - caption: Dataset Overview
     chapters:
-    - file: content/intro.md
-
-  - caption: How to?
-    chapters:
-    - file: content/how_to_use.md
-    - file: content/how_to_conda.md
-    - file: content/how_to_jupyter.md
-
-  - caption: Regional MOM6
-    chapters:
-    - file: content/model_doc/what_is_regional_mom6.md
+    - file: content/dataset_description/intro.md
+    - file: content/dataset_description/model_components.md
       sections:
-      - file: content/model_doc/model_config/model_grid.md
-    - file: content/model_doc/regional_mom6_faq.md
-      
+      - file: content/dataset_description/regions.md
+      - file: content/dataset_description/experiment_type.md
+      - file: content/dataset_description/grids.md
+    - file: content/dataset_description/file_folder_structure.md
   - caption: Data Access
     chapters:
     - file: content/data_access/access_cefi.md
-      sections:
-      - file: content/data_access/access_cefi/python_get_cefi.ipynb
-      - file: content/data_access/access_cefi/r_get_cefi.ipynb
-      - file: content/data_access/access_cefi/python_get_cefi_cloud.ipynb
-      - file: content/data_access/access_cefi/r_get_cefi_cloud.ipynb
-    - file: content/data_access/access_erddap.md
-      sections:
-      - file: content/data_access/access_erddap/erddap_interface.md
-      - file: content/data_access/access_erddap/python_interface_griddap.md
-      - file: content/data_access/access_erddap/python_interface_tabledap.md
-      - file: content/data_access/access_erddap/python_get_gliders.md
-      - file: content/data_access/access_erddap/R_erddap.ipynb
-    - file: content/data_access/access_opendap.md
-      sections:
-      - file: content/data_access/access_opendap/opendap_interface.md
-      - file: content/data_access/access_opendap/python_get_cefi.ipynb
-      - file: content/data_access/access_opendap/r_get_cefi.ipynb
-    - file: content/data_access/access_cloud.md
-      sections:
-      - file: content/data_access/access_cloud/python_get_cefi_cloud.ipynb
-      - file: content/data_access/access_cloud/r_get_cefi_cloud.ipynb
-    - file: content/data_access/access_polar.md
-    - file: content/data_access/data_faq.md
-
-  - caption: Other Resources
+    - file: content/data_access/access_cefi/finding_the_data_you_want.md
+    - file: content/data_access/access_cefi/earthmover_catalog.md
+    - file: content/data_access/access_cefi/legacy_access_methods.md
+  - caption: Examples
     chapters:
-    - url: https://ioos.github.io/ioos_code_lab/content/intro.html
-      title: The U.S. Integrated Ocean Observing System (IOOS) CodeLab
+    - file: content/data_access/examples_intro.md
+    - file: content/data_access/access_cefi/python_get_cefi.ipynb
+    - file: content/data_access/access_cefi/python_get_cefi_continued.ipynb
+    # - file: content/data_access/access_cefi/r_get_cefi.ipynb  
+
+  # - caption: CEFI Data Portal's Goal
+  #   chapters:
+  #   - file: content/intro.md
+
+  # - caption: How to?
+  #   chapters:
+  #   - file: content/how_to_use.md
+  #   - file: content/how_to_conda.md
+  #   - file: content/how_to_jupyter.md
+
+  # - caption: Regional MOM6
+  #   chapters:
+  #   - file: content/model_doc/what_is_regional_mom6.md
+  #     sections:
+  #     - file: content/model_doc/model_config/model_grid.md
+  #   - file: content/model_doc/regional_mom6_faq.md
+      
+  # - caption: Data Access
+  #   chapters:
+  #   - file: content/data_access/access_cefi.md
+  #     sections:
+  #     - file: content/data_access/access_cefi/finding_the_data_you_want.md
+  #     - file: content/data_access/access_cefi/earthmover_catalog.md
+  #     - file: content/data_access/access_cefi/python_get_cefi.ipynb
+  #     - file: content/data_access/access_cefi/python_get_cefi_continued.ipynb
+  #     - file: content/data_access/access_cefi/r_get_cefi.ipynb
+  #     - file: content/data_access/access_cefi/legacy_access_methods.md
+  #   - file: content/data_access/access_erddap.md
+  #     sections:
+  #     - file: content/data_access/access_erddap/erddap_interface.md
+  #     - file: content/data_access/access_erddap/python_interface_griddap.md
+  #     - file: content/data_access/access_erddap/python_interface_tabledap.md
+  #     - file: content/data_access/access_erddap/python_get_gliders.md
+  #     - file: content/data_access/access_erddap/R_erddap.ipynb
+  #   - file: content/data_access/access_opendap.md
+  #     sections:
+  #     - file: content/data_access/access_opendap/opendap_interface.md
+  #     - file: content/data_access/access_opendap/python_get_cefi.ipynb
+  #     - file: content/data_access/access_opendap/r_get_cefi.ipynb
+  #   - file: content/data_access/access_polar.md
+  #   - file: content/data_access/data_faq.md
+
+  # - caption: Other Resources
+  #   chapters:
+  #   - url: https://ioos.github.io/ioos_code_lab/content/intro.html
+  #     title: The U.S. Integrated Ocean Observing System (IOOS) CodeLab
 
 

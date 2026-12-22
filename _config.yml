@@ -3,13 +3,14 @@
 
 title: CEFI Data Cookbook
 author: NOAA CEFI data portal team
-logo: images/CEFI_logo_nobg.png
+logo: images/CEFI_logo_nobg.png # TODO-KK: where did this come from? 
 
 # Force re-execution of notebooks on each build.
 # See https://jupyterbook.org/content/execute.html
 execute:
   # execute_notebooks: force
-  execute_notebooks: cache
+  # execute_notebooks: cache
+  execute_notebooks: 'off'
   timeout: -1
   exclude_patterns:
     - '*_notebook.ipynb'
@@ -40,9 +41,17 @@ html:
 sphinx:
   config:
     html_show_copyright: false
+    bibtex_reference_style: author_year
+    html_theme_options:
+      show_navbar_depth: 3 
+    html_context:
+      default_mode: light
 
 
 launch_buttons:
   notebook_interface: jupyterlab # The interface interactive links will activate ["classic", "jupyterlab"]
   binderhub_url: "https://mybinder.org"
   colab_url: "https://colab.research.google.com"
+
+bibtex_bibfiles:
+  - content/references.bib
