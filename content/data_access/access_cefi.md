@@ -15,7 +15,8 @@ Will they be listed anywhere?  Or do you just have to know about them and reques
 See {ref}`the finding data section <sec:dataaccess:findingdata>`
 to explore the data available through CEFI, and the {ref}`OPeNDAP <sec:dataaacess:web-opendap>` and {ref}`ArrayLake <sec:dataaacess:arraylake>` sections for 
 guides on accessing 
-the data directly from your code.
+the data directly from your code. There are example notebooks for accessing the [regridded](access_cefi/python_get_cefi.ipynb) and 
+[native grid](access_cefi/python_get_cefi_continued.ipynb) data.
 
 
 ## Legacy data access
