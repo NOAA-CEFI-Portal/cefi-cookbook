@@ -21,7 +21,7 @@ More info:
 
 - {cite:t}`ross_high-resolution_2023`: NWA12 domain configuration and hindcast simulation documentation paper 
 - {cite:t}`drenkard_regional_2025`: NEP10k domain configuration and hindcast simulation documentation paper
-<!-- Negrete Gacia et al. (https://doi.org/10.5194/egusphere-2026-1877): HIC6k, in discussions -->
+%<!-- Negrete Gacia et al. (https://doi.org/10.5194/egusphere-2026-1877): HIC6k, in discussions -->
 
 ### Forecasts
 
@@ -46,7 +46,7 @@ Retrospective forecasts are primarily used to skill test a forecast model.  By c
 More info:
 
 - {cite:t}`Ross2024-pf`: NWA12 seasonal forecast skill assessment
-<!-- Jacox et al. (https://doi.org/10.5194/egusphere-2026-5844): NEP10k, in discussions -->
+%<!-- Jacox et al. (https://doi.org/10.5194/egusphere-2026-5844): NEP10k, in discussions -->
 
 #### Seasonal forecast initializations (partial year hindcast)
 
@@ -75,7 +75,7 @@ The CEFI decadal forecasts are initialized from a downscaled version of the SPEA
 In addition to serving as an initialization dataset for decadal forecast, these decadal forecast initialization simulations can supplement the hindcast simulations.  While the input forcing is not as tightly tied to observations as the reanalysis-forced hindcasts, the simulations cover a longer period (1965--2022) and can sometimes suffice as a hindcast extension when simulation data from earlier years are needed.
 
 ### Multi-decadal outlooks
-<!-- Can we go back to calling these projections? -->
+%<!-- Can we go back to calling these projections? -->
 
 Multi-decadal outlooks focus on predicting the change in the Earth system over multidecadal to century time scales.  On these time scales, the conditions at the start of the simulation are much less important than in short-term forecasts.  Instead, changes in long-term drivers, especially the concentrations of CO2 and other greenhouse gasses in the atmosphere, control the outcomes.  
 

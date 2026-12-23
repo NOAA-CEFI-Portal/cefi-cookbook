@@ -29,7 +29,7 @@ Clicking on the OPeNDAP will provide the specific OPeNDAP address associated wit
 
 OPeNDAP addresses can be used by almost any tool designed to read netCDF files, using the same syntax one would use with a local file address.  Once you've copied the address for a dataset, you can begin using it alongside your coding language/analysis tool of choice.
 
-<!-- When follow one of the links you will land in the catalog for the regional model, experiment type, and grid that contains your selected variable, but you many not immediately see it because the catalog groups all the variables onto one page. That's actually good news, because when you follow the instructions for accessing the data you will have access to all the variables on that catalog page with only a few lines of code.  Use the menu in the upper right to choose how you want to access the data. For now, if you are an R user, pick the OPeNDAP option. -->
+%<!-- When follow one of the links you will land in the catalog for the regional model, experiment type, and grid that contains your selected variable, but you many not immediately see it because the catalog groups all the variables onto one page. That's actually good news, because when you follow the instructions for accessing the data you will have access to all the variables on that catalog page with only a few lines of code.  Use the menu in the upper right to choose how you want to access the data. For now, if you are an R user, pick the OPeNDAP option. -->
 
 ```{note}
 The OPeNDAP service is set to scale to 0 when not in use. In other words, if no requests are made for a period of time, the service will shut down. The service will automatically restart when a request is made, but there may be a small delay while it starts up. Once it has restarted all subsequent requests will begin returning data almost immediately.
@@ -64,7 +64,7 @@ Choosing the Python will show you code snippets that will allow you to access th
 ![Python code snippets](../../../images/python_snippet.png) -->
 
 <!-- 
-## OPeNDAP
+%## OPeNDAP
 
 Right now the best option for R access is OPeNDAP. Earthmover and the community are developing solutions for R access using the ArrayLake interface as is the standard for Python. Until those solutions are available, OPeNDAP is the best option. On the OPeNDAP data access page pay particular attention to the section showing how to read the data set in R.
 

@@ -10,7 +10,7 @@ name: fig-cefigrids
 CEFI regional MOM6 configurations and grid bathymetry
 ```
 
-<!-- ![The CEFI regional grids](../../environment.ymlimages/cefi_grids_cookbook.png){#fig-cefigrids} -->
+%<!-- ![The CEFI regional grids](../../environment.ymlimages/cefi_grids_cookbook.png){#fig-cefigrids} -->
 
 
 These five regions cover the entirety of the US's federally-managed oceans, plus the Great Lakes.  
