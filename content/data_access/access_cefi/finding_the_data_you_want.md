@@ -14,10 +14,10 @@ The CEFI data collection is complex and contains multiple regions, grids, experi
 
 Beginning at the top of the colored columns in the [interactive availability matrix](https://viz.pmel.noaa.gov/cefi) you can see all of the regional models available in the catalog (nep10k = Northeast Pacific, nwa12 = Northwest Atlantic, hic6k = Hawaiian Islands). Below that are the experiments available for each region, and below that are the time frequencies available for each experiment, and finally whether they are available in the original native and/or as a rectilinear regrid.
 
-[ ![Searching for Data Availability in the NWA region](../../../images/data_availability_opening_page.png)](https://viz.pmel.noaa.gov/cefi)
+[![Searching for Data Availability in the NWA region](../../../images/data_availability_opening_page.png)](https://viz.pmel.noaa.gov/cefi)
 
 Reading across the columns for a particular variable you can immediately see if it is available by the green colored cell and the "Y". The "Y" is a link to the data available for that variable, time frequency, and experiment type on earthmover.io.
 
 You can filter and sort the information in the matrix using the UI elements shown in this image
 
-[ ![Sorting and filtering](../../../images/data_availability_filter_sort.png)](https://viz.pmel.noaa.gov/cefi)
+[![Sorting and filtering](../../../images/data_availability_filter_sort.png)](https://viz.pmel.noaa.gov/cefi)

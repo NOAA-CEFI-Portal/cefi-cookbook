@@ -57,25 +57,25 @@ Note that the dataset name associated with the simulation region and experiment 
 Each of the data sets that make up the CEFI model output collection is represented in the Earthmover catalog as an [Icechunk repository](https://icechunk.io/en/stable/). As such, advanced users can use the [Icechunk Python API](https://icechunk.io/en/stable/reference/) to scan the catalog with your own Python code. Once you discover a data set of interest with you code, you can read the data itself using xarray (or zarr). For example, this chunk of code runs through the entire data collection and finds all the data variables with 'temp' in their name or long_name attribute. It only takes a few seconds to run.
 
 
-<!-- ## Python
-
-Choosing the Python will show you code snippets that will allow you to access the data using either zarr or xarray. For most people, [xarray](https://docs.xarray.dev/en/stable/user-guide/index.html) is the best option. It has many [high level features for Earth science data analysis](https://docs.xarray.dev/en/stable/user-guide/computation.html).
-
-![Python code snippets](../../../images/python_snippet.png) -->
-
-<!-- 
-%## OPeNDAP
-
-Right now the best option for R access is OPeNDAP. Earthmover and the community are developing solutions for R access using the ArrayLake interface as is the standard for Python. Until those solutions are available, OPeNDAP is the best option. On the OPeNDAP data access page pay particular attention to the section showing how to read the data set in R.
-
-![OPeNDAP code snippets](../../../images/opendap_snippets.png)
-
-N.B. the OPeNDAP service is set to scale to 0 when not in use. In other words, if no requests are made for a period of time, the service will shut down. The service will automatically restart when a request is made, but there may be a small delay while it starts up. Once it has restarted all subsequent requests will begin returning data almost immediately. -->
-
-<!-- ## Read the Earthmover Catalog with Python
-
-Each of the data sets which make up the CEFI model output collection is represented in the Earthmover catalog as an [Icechunk repository](https://icechunk.io/en/stable/). As such, you can use the [Icechunk Python API](https://icechunk.io/en/stable/reference/) to scan the catalog with your own Python code. Once you discover a data set of interest with you code, you can read the data itself using xarray (or zarr). This chunk of code runs through the entire data collection and finds all the data variables with 'temp' in their name or long_name attribute. It only takes a few seconds to run. -->
-
+%<!-- ## Python
+%
+%Choosing the Python will show you code snippets that will allow you to access the data using either zarr or xarray. For most people, [xarray](https://docs.xarray.dev/en/stable/user-guide/index.html) is the best option. It has many [high level features for Earth science data analysis](https://docs.xarray.dev/en/stable/user-guide/computation.html).
+%
+%![Python code snippets](../../../images/python_snippet.png) -->
+%
+%<!-- 
+%%## OPeNDAP
+%
+%Right now the best option for R access is OPeNDAP. Earthmover and the community are developing solutions for R access using the ArrayLake interface as is the standard for Python. Until those solutions are available, OPeNDAP is the best option. On the OPeNDAP data access page pay particular attention to the section showing how to read the data set in R.
+%
+%![OPeNDAP code snippets](../../../images/opendap_snippets.png)
+%
+%N.B. the OPeNDAP service is set to scale to 0 when not in use. In other words, if no requests are made for a period of time, the service will shut down. The service will automatically restart when a request is made, but there may be a small delay while it starts up. Once it has restarted all subsequent requests will begin returning data almost immediately. -->
+%
+%<!-- ## Read the Earthmover Catalog with Python
+%
+%Each of the data sets which make up the CEFI model output collection is represented in the Earthmover catalog as an [Icechunk repository](https://icechunk.io/en/stable/). As such, you can use the [Icechunk Python API](https://icechunk.io/en/stable/reference/) to scan the catalog with your own Python code. Once you discover a data set of interest with you code, you can read the data itself using xarray (or zarr). This chunk of code runs through the entire data collection and finds all the data variables with 'temp' in their name or long_name attribute. It only takes a few seconds to run. -->
+%
 ```python
 from arraylake import Client
 import os
@@ -87,13 +87,7 @@ import xarray as xr
 
 org = "NOAA-CEFI"
 
-# N.B. I am logging into the catalog while it is still private. When it is public, the login code 
-# will look a bit different.
-#
-# Load environment variables from the .env file
-load_dotenv()
-ARRAYLAKE_TOKEN = os.getenv("ARRAYLAKE_TOKEN")
-client = Client(token=ARRAYLAKE_TOKEN)
+client = Client()
 
 
 # Find all the repos that belong to NOAA-CEFI
